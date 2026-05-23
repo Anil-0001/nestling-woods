@@ -1,0 +1,127 @@
+@media (max-width: 1023px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    max-height: 100vh;
+    max-height: 100svh;
+  }
+
+  .hero-card {
+    max-width: 100%;
+  }
+
+  .snapshot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .top-strip {
+    letter-spacing: .12em;
+  }
+
+  .main-nav > div {
+    height: 64px;
+  }
+
+  .hero {
+    padding-top: 96px;
+  }
+
+  .hero-wash {
+    background:
+      linear-gradient(180deg, rgba(4, 11, 7, .72), rgba(8, 37, 28, .63) 48%, rgba(8, 37, 28, .78)),
+      linear-gradient(90deg, rgba(4, 11, 7, .36), rgba(4, 11, 7, .12));
+  }
+
+  .hero-card {
+    border-radius: 8px;
+    max-height: calc(100svh - 116px);
+    padding: 18px;
+  }
+
+  .hero-card h1 {
+    font-size: clamp(36px, 12vw, 46px);
+  }
+
+  .hero-chip {
+    min-height: 30px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  .site-logo {
+    width: 132px;
+    max-height: 46px;
+  }
+
+  .snapshot-section {
+    padding: 58px 18px 60px;
+  }
+
+  .snapshot-inner h2 {
+    margin-bottom: 30px;
+  }
+
+  .snapshot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .snapshot-card {
+    min-height: 156px;
+    border-radius: 16px;
+  }
+
+  .snapshot-card strong {
+    font-size: 14px;
+  }
+
+  .snapshot-card span {
+    font-size: 12px;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .hero-card {
+    padding: 16px;
+  }
+
+  .hero-card h1 {
+    font-size: 34px;
+  }
+
+  .top-strip a {
+    padding-left: 8px;
+    padding-right: 8px;
+    letter-spacing: .12em;
+  }
+
+  .snapshot-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FINAL — Nestling Woods Developer Bible</title>
+<style>
+  :root{
+    --canopy:#08251C;
+    --canopy-2:#0D3427;
+    --pine:#14543C;
+    --pine-2:#1C6B4C;
+    --fern:#3E8C5A;
+    --moss:#7FA66A;
+    --leaf:#DDEAD8;
+    --sunlight:#F7F1D2;
+    --mist:#EEF3EA;
+    --cloud:#FAFBF5;
+    --sky-mist:#DDECEF;
+    --stone:#343D36;
+    --muted:#687269;
+    --cedar:#A86F53;
+    --danger:#A33A2B;
+    --line:rgba(8,37,28,.12);
+    --line-soft:rgba(8,37,28,.08);
+    --white:#fff;
+    --shadow:0 24px 80px rgba(8,37,28,.14);
+    --shadow-deep:0 40px 120px rgba(8,37,28,.28);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+    --radius:22px;
+    --radius-xl:34px;
+    --pill:999px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--stone);
+    background:
+      radial-gradient(circle at 12% 0%,rgba(127,166,106,.16),transparent 30%),
+      radial-gradient(circle at 88% 4%,rgba(221,236,239,.70),transparent 32%),
+      linear-gradient(180deg,var(--cloud),var(--mist));
+    -webkit-font-smoothing:antialiased;
+  }
+  body.no-scroll{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  code,pre,.mono{font-family:var(--mono)}
+  .layout{display:grid;grid-template-columns:318px minmax(0,1fr);min-height:100vh}
+
+  /* Sidebar */
+  .sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow:auto;
+    background:linear-gradient(180deg,var(--canopy),#051610);
+    color:#fff;
+    padding:22px 16px;
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    padding:10px 10px 20px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    margin-bottom:18px;
+  }
+  .mark{
+    width:42px;
+    height:42px;
+    border-radius:15px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--fern),var(--canopy-2));
+    font-weight:950;
+    letter-spacing:-.08em;
+    box-shadow:0 0 0 7px rgba(62,140,90,.10);
+  }
+  .brand small{
+    display:block;
+    color:rgba(255,255,255,.52);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    margin-bottom:3px;
+  }
+  .brand strong{font-size:15px}
+  .nav-title{
+    color:rgba(255,255,255,.48);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    margin:18px 12px 8px;
+  }
+  .nav a{
+    display:grid;
+    grid-template-columns:34px 1fr;
+    gap:8px;
+    align-items:center;
+    padding:10px 12px;
+    border-radius:14px;
+    color:rgba(255,255,255,.78);
+    font-size:14px;
+  }
+  .nav a:hover,.nav a.active{background:rgba(255,255,255,.09);color:#fff}
+  .nav span{color:var(--moss);font-family:var(--mono);font-size:12px}
+  .side-card{
+    margin:18px 8px 0;
+    padding:15px;
+    border-radius:18px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .side-card b{display:block;font-size:13px;margin-bottom:8px}
+  .side-card p{margin:0;color:rgba(255,255,255,.64);font-size:12px;line-height:1.55}
+
+  main{min-width:0}
+  .top{
+    position:sticky;
+    top:0;
+    z-index:30;
+    background:rgba(250,251,245,.86);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{
+    height:68px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:0 42px;
+  }
+  .top h1{
+    font-size:18px;
+    margin:0;
+    letter-spacing:-.02em;
+    color:var(--canopy);
+  }
+  .top-actions{display:flex;gap:10px;align-items:center}
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border-radius:var(--pill);
+    padding:8px 12px;
+    background:var(--canopy);
+    color:#fff;
+    font-size:12px;
+    font-weight:900;
+  }
+  .pulse{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#50D27D;
+    box-shadow:0 0 0 7px rgba(80,210,125,.15);
+  }
+  .print-btn,.copy-page,.menu-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:12px;
+    padding:9px 12px;
+    color:var(--canopy);
+    font-weight:900;
+    font-size:12px;
+    cursor:pointer;
+  }
+  .menu-btn{display:none}
+  .content{max-width:1220px;margin:0 auto;padding:46px 42px 90px}
+
+  /* Hero */
+  .hero-doc{
+    position:relative;
+    overflow:hidden;
+    border-radius:34px;
+    padding:44px;
+    background:
+      linear-gradient(90deg,rgba(250,251,245,.92),rgba(250,251,245,.72)),
+      radial-gradient(circle at 82% 16%,var(--sunlight),transparent 28%),
+      linear-gradient(135deg,var(--leaf),var(--moss) 48%,var(--canopy));
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    margin-bottom:34px;
+  }
+  .hero-doc:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    opacity:.30;
+    background:
+      linear-gradient(120deg,transparent 0 20%,rgba(255,255,255,.55) 21%,transparent 24%),
+      repeating-linear-gradient(110deg,rgba(8,37,28,.07) 0 1px,transparent 1px 18px);
+    pointer-events:none;
+  }
+  .hero-doc>*{position:relative}
+  .eyebrow{
+    color:var(--pine);
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:12px;
+    font-weight:950;
+    margin-bottom:14px;
+  }
+  .hero-doc h2{
+    font-family:var(--serif);
+    font-size:clamp(42px,5vw,78px);
+    line-height:.96;
+    letter-spacing:-.055em;
+    max-width:920px;
+    margin:0 0 18px;
+    color:var(--canopy);
+  }
+  .hero-doc p{font-size:18px;line-height:1.7;color:var(--muted);max-width:850px;margin:0}
+  .hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .hero-kpi{
+    border-radius:18px;
+    padding:16px;
+    background:rgba(255,255,255,.62);
+    border:1px solid rgba(8,37,28,.10);
+  }
+  .hero-kpi b{
+    display:block;
+    font-size:24px;
+    color:var(--pine);
+    font-family:var(--serif);
+    letter-spacing:-.04em;
+  }
+  .hero-kpi span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+  section{scroll-margin-top:92px;margin-bottom:42px}
+  .section-title{display:flex;gap:14px;align-items:flex-start;margin:0 0 20px}
+  .num{font-family:var(--mono);color:var(--fern);font-weight:950;margin-top:8px}
+  h2{
+    font-family:var(--serif);
+    font-size:42px;
+    line-height:1.02;
+    letter-spacing:-.045em;
+    margin:0;
+    color:var(--canopy);
+  }
+  h3{font-size:20px;letter-spacing:-.02em;margin:0 0 12px;color:var(--canopy)}
+  p,li{line-height:1.7;color:var(--muted)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{
+    background:rgba(255,255,255,.72);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 18px 55px rgba(8,37,28,.08);
+  }
+  .dark-card{background:var(--canopy);color:#fff;border-color:rgba(255,255,255,.12)}
+  .dark-card h3{color:#fff}.dark-card p,.dark-card li{color:rgba(255,255,255,.72)}
+  .warning{background:rgba(163,58,43,.08);border-color:rgba(163,58,43,.20)}
+  .warning h3{color:var(--danger)}
+  .success{background:rgba(62,140,90,.10);border-color:rgba(62,140,90,.20)}
+  .table-wrap{overflow:auto;border-radius:20px;border:1px solid var(--line);background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(8,37,28,.08);vertical-align:top}
+  th{background:rgba(221,234,216,.55);color:var(--canopy);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+  tr:last-child td{border-bottom:0}
+
+  .color-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .swatch{
+    min-height:136px;
+    border-radius:18px;
+    padding:12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    border:1px solid rgba(8,37,28,.12);
+    box-shadow:0 14px 34px rgba(8,37,28,.08);
+    cursor:pointer;
+  }
+  .swatch.dark{color:#fff}.swatch.light{color:var(--stone)}
+  .swatch b{font-size:13px}.swatch code{font-size:12px;margin-top:4px}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--canopy);
+    padding:10px 13px;
+    border-radius:var(--pill);
+    font-weight:950;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .tab-btn.active{background:var(--canopy);color:#fff}
+  .tab-panel{display:none}.tab-panel.active{display:block}
+  .component-demo{
+    border:1px dashed rgba(8,37,28,.22);
+    background:rgba(238,243,234,.72);
+    border-radius:22px;
+    padding:24px;
+    margin:14px 0;
+  }
+  .btn-demo{
+    display:inline-flex;
+    min-height:47px;
+    padding:0 20px;
+    border-radius:999px;
+    align-items:center;
+    justify-content:center;
+    font-weight:950;
+    margin:6px;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--pine-2),var(--pine),var(--canopy));color:#fff;box-shadow:0 18px 48px rgba(20,84,60,.26)}
+  .btn-sun{background:linear-gradient(135deg,#fff,var(--sunlight));color:var(--canopy);border:1px solid var(--line)}
+  .btn-ghost{background:rgba(255,255,255,.64);border:1px solid var(--line);color:var(--canopy)}
+
+  .codebox{
+    position:relative;
+    margin-top:14px;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(8,37,28,.12);
+    background:#071B16;
+  }
+  .codebox pre{margin:0;padding:22px;overflow:auto;color:#E9F4EA;font-size:13px;line-height:1.6}
+  .copy{
+    position:absolute;
+    top:10px;
+    right:10px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.10);
+    color:#fff;
+    border-radius:10px;
+    padding:7px 10px;
+    font-size:11px;
+    font-weight:950;
+    cursor:pointer;
+  }
+
+  .parallax-stack{
+    position:relative;
+    height:420px;
+    overflow:hidden;
+    border-radius:28px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,#DDECEF,#DDEAD8 50%,#7FA66A);
+  }
+  .px-layer{position:absolute;inset:0;will-change:transform}
+  .sky{background:radial-gradient(circle at 78% 16%,#fff 0 6%,var(--sunlight) 7% 14%,transparent 15%),linear-gradient(180deg,#DDECEF,transparent)}
+  .hills-back{top:38%;height:46%;background:radial-gradient(ellipse at 28% 100%,var(--leaf) 0 42%,transparent 43%),radial-gradient(ellipse at 72% 100%,#B6CFAA 0 45%,transparent 46%);opacity:.86}
+  .hills-front{top:50%;height:48%;background:radial-gradient(ellipse at 18% 100%,var(--moss) 0 44%,transparent 45%),radial-gradient(ellipse at 58% 100%,var(--pine-2) 0 46%,transparent 47%),radial-gradient(ellipse at 92% 100%,var(--pine) 0 42%,transparent 43%);opacity:.92}
+  .mist-layer{top:56%;height:34%;background:radial-gradient(ellipse at center,rgba(255,255,255,.86),transparent 62%);filter:blur(12px);opacity:.72}
+  .trees{top:38%;height:62%;background:repeating-linear-gradient(92deg,transparent 0 42px,rgba(8,37,28,.32) 43px 46px,transparent 47px 64px)}
+  .px-content{position:absolute;left:34px;bottom:32px;max-width:440px;color:var(--canopy);z-index:10}
+  .px-content h3{font-family:var(--serif);font-size:42px;line-height:.98;margin:0 0 8px}
+  .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .checklist{display:grid;gap:10px}
+  .check{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.65)}
+  .check input{margin-top:3px;accent-color:var(--pine)}
+  .accept{font-size:13px;color:var(--muted);margin-top:8px}
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%) translateY(18px);
+    opacity:0;
+    background:var(--canopy);
+    color:#fff;
+    padding:12px 15px;
+    border-radius:999px;
+    box-shadow:var(--shadow-deep);
+    z-index:999;
+    transition:.25s;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:1080px){
+    .layout{grid-template-columns:1fr}
+    .sidebar{position:fixed;z-index:80;left:0;top:0;transform:translateX(-105%);transition:.25s}
+    .sidebar.open{transform:translateX(0)}
+    .menu-btn{display:block}
+    .top-inner{padding:0 18px}
+    .content{padding:30px 18px 90px}
+    .grid-4,.grid-3,.grid-2,.do-dont{grid-template-columns:1fr}
+    .color-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:640px){
+    .top h1{font-size:14px}
+    .tag{display:none}
+    .hero-doc{padding:28px}
+    .hero-grid{grid-template-columns:1fr}
+    h2{font-size:34px}
+    .hero-doc h2{font-size:42px}
+  }
+  @media print{
+    .sidebar,.top,.copy,.toast{display:none!important}
+    .layout{display:block}
+    .content{max-width:none;padding:0}
+    .card,.hero-doc{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid;margin-bottom:24px}
+  }
+
+  /* =========================================================
+     TYPOGRAPHY UPDATE v3 — based on approved screenshot style
+     Clean HNI sans-serif. No serif display font.
+     ========================================================= */
+  :root{
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;
+    --display:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;
+    --label:"Fragment Mono","SFMono-Regular","Roboto Mono",ui-monospace,Menlo,Monaco,Consolas,monospace;
+    --serif:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;
+  }
+
+  body{
+    font-family:var(--sans);
+    letter-spacing:-0.01em;
+  }
+
+  h1,h2,.hero-doc h2{
+    font-family:var(--display)!important;
+    font-weight:600!important;
+    letter-spacing:-0.045em!important;
+  }
+
+  h3{
+    font-family:var(--display)!important;
+    font-weight:600!important;
+    letter-spacing:-0.025em!important;
+  }
+
+  .eyebrow,.kicker,.nav-title,.tiny,th,.num,code,pre,.mono{
+    font-family:var(--label)!important;
+  }
+
+  p,li,td{
+    font-weight:400;
+    letter-spacing:-0.012em;
+  }
+
+  .hero-doc h2{
+    font-size:clamp(46px,5vw,68px)!important;
+    line-height:1.02!important;
+  }
+
+  h2{
+    font-size:clamp(34px,4vw,48px)!important;
+    line-height:1.05!important;
+  }
+
+  .hero-kpi b{
+    font-family:var(--display)!important;
+    font-weight:600!important;
+  }
+
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark">NW</div>
+      <div><small>Developer Handoff</small><strong>Forest Light Estate</strong></div>
+    </div>
+    <div class="nav-title">Read in order</div>
+    <nav class="nav" id="nav">
+      <a href="#brief"><span>01</span> Project Brief</a>
+      <a href="#nonnegotiables"><span>02</span> Non-Negotiables</a>
+      <a href="#tokens"><span>03</span> Design Tokens</a>
+      <a href="#components"><span>04</span> Components</a>
+      <a href="#parallax"><span>05</span> Parallax System</a>
+      <a href="#sections"><span>06</span> Section Build Guide</a>
+      <a href="#content"><span>07</span> Content Rules</a>
+      <a href="#assets"><span>08</span> Asset Direction</a>
+      <a href="#tracking"><span>09</span> CTA + Tracking</a>
+      <a href="#responsive"><span>10</span> Responsive Rules</a>
+      <a href="#qa"><span>11</span> QA Checklist</a>
+      <a href="#handover"><span>12</span> Final Handover</a>
+      <a href="#performance"><span>13</span> Performance Vitals</a>
+    </nav>
+    <div class="side-card">
+      <b>Builder Instruction</b>
+      <p>Do not improvise colours, spacing, CTA names, or section order. Build from this guide and the final mockup only.</p>
+    </div>
+    <div class="side-card">
+      <b>Version</b>
+      <p>v2.1 · Missing handoff restored · Includes parallax, exact CSS, JS, and acceptance checklist.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div class="top-inner">
+        <button class="menu-btn" id="menuBtn">Menu</button>
+        <h1>FINAL — Nestling Woods Developer Bible</h1>
+        <div class="top-actions">
+          <span class="tag"><span class="pulse"></span> Ready for build</span>
+          <button class="print-btn" onclick="window.print()">Export PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="hero-doc">
+        <div class="eyebrow">FINAL SOURCE OF TRUTH · Forest Light Estate · No-Gold Nature Luxury · Screenshot Typography v3</div>
+        <h2>Build a ₹100 Cr project-sales landing page that feels like Kasauli forest, sunlight, mist and modern comfort.</h2>
+        <p><strong>Developer instruction:</strong> Use this file as the single source of truth. Other files are only visual references. This is not a normal property page. This is a conversion-first, nature-led, high-trust landing page using the Amelia Estate skeleton but redesigned for Nestling Woods holiday homes.</p>
+        <div class="hero-grid">
+          <div class="hero-kpi"><b>1</b><span>Use this document as source of truth</span></div>
+          <div class="hero-kpi"><b>0</b><span>No gold-led luxury styling</span></div>
+          <div class="hero-kpi"><b>9+</b><span>Sections with exact build rules</span></div>
+          <div class="hero-kpi"><b>100%</b><span>Mobile-first CTA behaviour</span></div>
+        </div>
+      </div>
+
+      <section id="brief">
+        <div class="section-title"><div class="num">01</div><h2>Project Brief</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What we are building</h3>
+            <p>A premium landing page for Nestling Woods, Kasauli, selling fully furnished Studio and 1 BHK holiday homes through a nature-first, high-trust, high-ticket visual system. The page should reuse the Amelia Estate skeleton logic but not its urban mood.</p>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Item</th><th>Direction</th></tr>
+                <tr><td>Product</td><td>Fully furnished Studio and 1 BHK holiday homes</td></tr>
+                <tr><td>Location Mood</td><td>Kasauli forest, sunlight, mist, clouds, mountain freshness</td></tr>
+                <tr><td>Buyer</td><td>Second-home buyer, investor, NRI/outstation buyer, family buyer</td></tr>
+                <tr><td>Primary Goal</td><td>Generate high-quality leads through Owner Kit, price unlock, WhatsApp, callback</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="card dark-card">
+            <h3>Design positioning</h3>
+            <p>Luxury must come from calmness, space, light, nature and trust — not from gold, black marble or flashy UI. Every section should feel expensive but breathable.</p>
+            <ul>
+              <li>Fresh forest green and soft mist backgrounds</li>
+              <li>Bright sections mixed with deep pine contrast</li>
+              <li>Sunlight and cloudy mood overlays</li>
+              <li>Modern amenity proof without clutter</li>
+              <li>Gated conversion moments for serious leads</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="nonnegotiables">
+        <div class="section-title"><div class="num">02</div><h2>Non-Negotiables</h2></div>
+        <div class="do-dont">
+          <div class="card success">
+            <h3>Do this</h3>
+            <ul>
+              <li>Use Forest Light Estate palette exactly.</li>
+              <li>Use parallax only in hero, location, gallery and transition sections.</li>
+              <li>Keep CTAs sticky on mobile.</li>
+              <li>Make pricing/rental details gated, not fully exposed.</li>
+              <li>Use soft glass cards and nature gradients.</li>
+              <li>Use actual Nestling Woods renders/images wherever available.</li>
+            </ul>
+          </div>
+          <div class="card warning">
+            <h3>Do not do this</h3>
+            <ul>
+              <li>Do not use gold as luxury accent.</li>
+              <li>Do not make it look like a generic green template.</li>
+              <li>Do not overload sections with newspaper-style text.</li>
+              <li>Do not use random resort stock images without relevance.</li>
+              <li>Do not make CTAs tiny or hidden on mobile.</li>
+              <li>Do not show financial claims without terms and conditions.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tokens">
+        <div class="section-title"><div class="num">03</div><h2>Design Tokens</h2></div>
+        <div class="card">
+          <h3>Colour palette</h3>
+          <div class="color-grid">
+            <div class="swatch dark" onclick="copyText('#08251C')" style="background:#08251C"><b>Deep Canopy</b><code>#08251C</code></div>
+            <div class="swatch dark" onclick="copyText('#14543C')" style="background:#14543C"><b>Kasauli Pine</b><code>#14543C</code></div>
+            <div class="swatch dark" onclick="copyText('#1C6B4C')" style="background:#1C6B4C"><b>Pine Glow</b><code>#1C6B4C</code></div>
+            <div class="swatch dark" onclick="copyText('#3E8C5A')" style="background:#3E8C5A"><b>Fern Green</b><code>#3E8C5A</code></div>
+            <div class="swatch light" onclick="copyText('#7FA66A')" style="background:#7FA66A"><b>Moss Light</b><code>#7FA66A</code></div>
+            <div class="swatch light" onclick="copyText('#F7F1D2')" style="background:#F7F1D2"><b>Sunlight Cream</b><code>#F7F1D2</code></div>
+            <div class="swatch light" onclick="copyText('#EEF3EA')" style="background:#EEF3EA"><b>Morning Mist</b><code>#EEF3EA</code></div>
+            <div class="swatch light" onclick="copyText('#FAFBF5')" style="background:#FAFBF5"><b>Cloud White</b><code>#FAFBF5</code></div>
+          </div>
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('cssTokens')">Copy</button>
+<pre id="cssTokens"><code>:root {
+  --canopy: #08251C;
+  --canopy-2: #0D3427;
+  --pine: #14543C;
+  --pine-2: #1C6B4C;
+  --fern: #3E8C5A;
+  --moss: #7FA66A;
+  --sunlight: #F7F1D2;
+  --mist: #EEF3EA;
+  --cloud: #FAFBF5;
+  --sky-mist: #DDECEF;
+  --stone: #343D36;
+  --muted: #687269;
+  --cedar: #A86F53; /* use only for warm interiors, not luxury accent */
+  --radius-xl: 34px;
+  --radius-lg: 24px;
+  --pill: 999px;
+  --shadow-soft: 0 24px 80px rgba(8,37,28,.14);
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="card">
+            <h3>Typography — Updated v3 from Screenshot</h3>
+            <p>This landing page must use a clean HNI sans-serif system like the approved screenshot. Do not use Georgia, Playfair, Cormorant or any decorative serif display type.</p>
+            <table>
+              <tr><th>Use</th><th>Font</th><th>Size / Weight</th></tr>
+              <tr><td>Hero H1</td><td>-apple-system / Inter / Segoe UI / system sans</td><td>Desktop 56-76px / Mobile 42-52px / 600 weight</td></tr>
+              <tr><td>Section H2</td><td>-apple-system / Inter / Segoe UI / system sans</td><td>Desktop 34-48px / Mobile 30-36px / 600 weight</td></tr>
+              <tr><td>Body</td><td>Inter / system sans</td><td>16-18px / 400 weight / 1.65-1.75 line-height</td></tr>
+              <tr><td>Labels</td><td>Fragment Mono / SFMono / Roboto Mono fallback</td><td>11-12px / uppercase / .14em-.20em tracking</td></tr>
+            </table>
+            <div class="codebox">
+              <button class="copy" onclick="copyCode('typographyV3CSS')">Copy</button>
+<pre id="typographyV3CSS"><code>:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  --label: "Fragment Mono", "SFMono-Regular", "Roboto Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.nw-kicker,
+.nw-label,
+.nw-section-number {
+  font-family: var(--label);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Spacing</h3>
+            <table>
+              <tr><th>Item</th><th>Desktop</th><th>Mobile</th></tr>
+              <tr><td>Container</td><td>1180px max, 40px gutter</td><td>24px gutter</td></tr>
+              <tr><td>Section padding</td><td>96-120px</td><td>64-78px</td></tr>
+              <tr><td>Card radius</td><td>24-34px</td><td>20-28px</td></tr>
+              <tr><td>Grid gap</td><td>18-24px</td><td>14-18px</td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="components">
+        <div class="section-title"><div class="num">04</div><h2>Components</h2></div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="buttons">Buttons</button>
+          <button class="tab-btn" data-tab="cards">Cards</button>
+          <button class="tab-btn" data-tab="forms">Forms</button>
+          <button class="tab-btn" data-tab="modals">Modals</button>
+        </div>
+
+        <div class="tab-panel active" id="buttons">
+          <div class="card">
+            <h3>Button rules</h3>
+            <p>Primary buttons should be deep green. Secondary buttons should feel like sunlight or clean mist. WhatsApp should not dominate the page with bright green; use a small green icon/dot.</p>
+            <div class="component-demo">
+              <button class="btn-demo btn-primary">Unlock Current Offer</button>
+              <button class="btn-demo btn-sun">Get Owner Kit</button>
+              <button class="btn-demo btn-ghost">Explore Studio & 1 BHK</button>
+            </div>
+            <div class="codebox">
+              <button class="copy" onclick="copyCode('buttonCSS')">Copy</button>
+<pre id="buttonCSS"><code>.nw-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  min-height: 47px;
+  padding: 0 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 900;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.nw-btn:hover { transform: translateY(-2px); }
+.nw-btn--primary {
+  color: #fff;
+  background: linear-gradient(135deg, #1C6B4C, #14543C 54%, #08251C);
+  box-shadow: 0 18px 48px rgba(20,84,60,.26);
+}
+.nw-btn--sun {
+  color: #08251C;
+  background: linear-gradient(135deg, #FFFFFF, #F7F1D2);
+  border: 1px solid rgba(20,84,60,.10);
+}
+.nw-btn--ghost {
+  color: #08251C;
+  background: rgba(255,255,255,.64);
+  border: 1px solid rgba(8,37,28,.12);
+  backdrop-filter: blur(14px);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="cards">
+          <div class="card">
+            <h3>Card rules</h3>
+            <p>Cards should feel airy and premium. Use white/mist glass cards on light sections and subtle glass cards on dark forest sections.</p>
+            <div class="grid-3 component-demo">
+              <div class="card"><h3>6 Bigha</h3><p>Land area and estate scale.</p></div>
+              <div class="card"><h3>78 Units</h3><p>Limited furnished apartment inventory.</p></div>
+              <div class="card dark-card"><h3>12k sq.ft</h3><p>Clubhouse and amenities proof.</p></div>
+            </div>
+            <div class="codebox">
+              <button class="copy" onclick="copyCode('cardCSS')">Copy</button>
+<pre id="cardCSS"><code>.nw-card {
+  border-radius: 24px;
+  padding: 24px;
+  background: rgba(255,255,255,.70);
+  border: 1px solid rgba(8,37,28,.12);
+  box-shadow: 0 18px 55px rgba(8,37,28,.08);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.nw-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(20,84,60,.20);
+  box-shadow: 0 34px 95px rgba(8,37,28,.20);
+}
+.nw-card--dark {
+  color: #fff;
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.18);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="forms">
+          <div class="card">
+            <h3>Lead form rules</h3>
+            <p>Keep forms short. The goal is not to collect everything; the goal is to start WhatsApp/callback conversation.</p>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Field</th><th>Required?</th><th>Notes</th></tr>
+                <tr><td>Full Name</td><td>Yes</td><td>Single input</td></tr>
+                <tr><td>WhatsApp Number</td><td>Yes</td><td>Validate phone length</td></tr>
+                <tr><td>Interested In</td><td>Optional</td><td>Studio, 1 BHK, Rental Income, Site Visit</td></tr>
+                <tr><td>City</td><td>Optional</td><td>Useful for sales follow-up</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="modals">
+          <div class="card">
+            <h3>Modal rules</h3>
+            <p>Every CTA should open a clean modal. Modal must close on outside click and Escape key. On mobile, modal must not exceed screen height.</p>
+            <div class="codebox">
+              <button class="copy" onclick="copyCode('modalJS')">Copy</button>
+<pre id="modalJS"><code>function openLeadModal(type = "owner-kit") {
+  const modal = document.querySelector("#leadModal");
+  const title = modal.querySelector("[data-modal-title]");
+  const text = modal.querySelector("[data-modal-text]");
+
+  const copy = {
+    "price": ["Unlock Current Price", "Receive price sheet, payment plan and rental details."],
+    "owner-kit": ["Unlock Owner Kit", "Receive brochure, plans, price sheet, rental details and RERA info."],
+    "callback": ["Request Callback", "Our Realty Nivesh advisor will call you with project details."]
+  };
+
+  title.textContent = copy[type][0];
+  text.textContent = copy[type][1];
+  modal.classList.add("is-open");
+  document.body.classList.add("no-scroll");
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="parallax">
+        <div class="section-title"><div class="num">05</div><h2>Parallax System</h2></div>
+        <div class="card">
+          <h3>Parallax preview</h3>
+          <p>Use parallax softly. It should feel like forest depth and moving mist, not like a gaming website. Move background layers slowly and content very lightly.</p>
+          <div class="parallax-stack" id="parallaxDemo">
+            <div class="px-layer sky" data-speed="0.06"></div>
+            <div class="px-layer hills-back" data-speed="0.14"></div>
+            <div class="px-layer hills-front" data-speed="0.24"></div>
+            <div class="px-layer mist-layer" data-speed="0.34"></div>
+            <div class="px-layer trees" data-speed="0.46"></div>
+            <div class="px-content">
+              <h3>Forest depth, not visual noise.</h3>
+              <p>Hero, location and gallery sections may use layered parallax.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:18px">
+          <div class="card">
+            <h3>Where to use parallax</h3>
+            <ul>
+              <li><b>Hero:</b> slow background forest + mist movement.</li>
+              <li><b>Location:</b> clouds/mist drift behind map/location card.</li>
+              <li><b>Gallery:</b> image zoom + foreground leaf/soft overlay.</li>
+              <li><b>Transitions:</b> small mist layer between dark and light sections.</li>
+            </ul>
+          </div>
+          <div class="card warning">
+            <h3>Where not to use parallax</h3>
+            <ul>
+              <li>Do not use inside pricing cards.</li>
+              <li>Do not use inside form modals.</li>
+              <li>Do not move text too much.</li>
+              <li>Disable heavy motion for mobile and reduce-motion users.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Copy-paste parallax implementation</h3>
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('parallaxHTML')">Copy</button>
+<pre id="parallaxHTML"><code>&lt;section class="nw-hero-parallax"&gt;
+  &lt;div class="nw-px-layer nw-px-sky" data-speed="0.06"&gt;&lt;/div&gt;
+  &lt;div class="nw-px-layer nw-px-hills-back" data-speed="0.14"&gt;&lt;/div&gt;
+  &lt;div class="nw-px-layer nw-px-hills-front" data-speed="0.24"&gt;&lt;/div&gt;
+  &lt;div class="nw-px-layer nw-px-mist" data-speed="0.34"&gt;&lt;/div&gt;
+  &lt;div class="nw-px-layer nw-px-trees" data-speed="0.46"&gt;&lt;/div&gt;
+
+  &lt;div class="nw-hero-content"&gt;
+    &lt;p class="nw-kicker"&gt;Nestling Woods Kasauli&lt;/p&gt;
+    &lt;h1&gt;A private Kasauli hill home shaped by forest, mist and modern comfort.&lt;/h1&gt;
+    &lt;button class="nw-btn nw-btn--primary"&gt;Unlock Current Offer&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('parallaxCSS')">Copy</button>
+<pre id="parallaxCSS"><code>.nw-hero-parallax {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #DDECEF 0%, #DDEAD8 52%, #7FA66A 100%);
+}
+.nw-px-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.nw-px-sky {
+  background:
+    radial-gradient(circle at 78% 16%, #fff 0 6%, #F7F1D2 7% 14%, transparent 15%),
+    linear-gradient(180deg, #DDECEF, transparent);
+}
+.nw-px-mist {
+  top: 54%;
+  height: 36%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.86), transparent 62%);
+  filter: blur(12px);
+  opacity: .72;
+  animation: nwMistDrift 9s ease-in-out infinite alternate;
+}
+@keyframes nwMistDrift {
+  from { transform: translateX(-2%); }
+  to { transform: translateX(2%) translateY(-8px); }
+}
+.nw-hero-content {
+  position: relative;
+  z-index: 5;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding-top: 150px;
+}</code></pre>
+          </div>
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('parallaxJS')">Copy</button>
+<pre id="parallaxJS"><code>const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reduceMotion) {
+  const layers = document.querySelectorAll("[data-speed]");
+
+  function updateParallax() {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    layers.forEach(layer => {
+      const rect = layer.parentElement.getBoundingClientRect();
+      const sectionTop = scrollY + rect.top;
+      const sectionHeight = layer.parentElement.offsetHeight;
+      const viewportCenter = scrollY + window.innerHeight / 2;
+      const progress = (viewportCenter - sectionTop) / sectionHeight - 0.5;
+      const speed = parseFloat(layer.dataset.speed || 0);
+      const y = progress * speed * 120;
+
+      layer.style.transform = `translate3d(0, ${y}px, 0)`;
+    });
+
+    requestAnimationFrame(updateParallax);
+  }
+
+  requestAnimationFrame(updateParallax);
+}</code></pre>
+          </div>
+          <p class="accept"><b>Acceptance:</b> parallax should be visible but subtle. If the client says “too much animation,” reduce all speeds by 50%.</p>
+        </div>
+      </section>
+
+      <section id="sections">
+        <div class="section-title"><div class="num">06</div><h2>Section Build Guide</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Section</th><th>Layout</th><th>CTA</th><th>Special Effect</th><th>Acceptance Criteria</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>Hero</td><td>2-column desktop, stacked mobile. Left content, right atmosphere visual / real render.</td><td>Unlock Current Offer, Get Owner Kit</td><td>Layered parallax + mist drift</td><td>User understands nature + product + CTA in 5 seconds.</td></tr>
+              <tr><td>02</td><td>Index Strip</td><td>9-card horizontal strip, scrollable on mobile.</td><td>Anchor navigation</td><td>Hover lift</td><td>All anchors work and land below sticky header.</td></tr>
+              <tr><td>03</td><td>Project Snapshot</td><td>4-6 stat cards.</td><td>None or soft “View Details”</td><td>Counter animation optional</td><td>Facts are readable without clutter.</td></tr>
+              <tr><td>04</td><td>Buyer Logic</td><td>Interactive buyer tabs: second-home, investor, NRI, family.</td><td>Dynamic CTA per buyer</td><td>Tab content swap</td><td>Each buyer feels personally addressed.</td></tr>
+              <tr><td>05</td><td>Studio / 1 BHK</td><td>Tabs + suite cards.</td><td>Unlock Studio Price, Unlock 1 BHK Price</td><td>Tab transition</td><td>No public price overload; lead capture is encouraged.</td></tr>
+              <tr><td>06</td><td>Location</td><td>Dark forest / mist section with map card.</td><td>Plan Site Visit</td><td>Cloud/mist parallax</td><td>Sells Kasauli atmosphere, not only distance.</td></tr>
+              <tr><td>07</td><td>Value Stack</td><td>Own / Stay / Earn / Exit cards.</td><td>Get Price & Rental Details</td><td>Soft card reveal</td><td>Financial claims include terms note.</td></tr>
+              <tr><td>08</td><td>Amenities</td><td>3-6 large visual cards.</td><td>Explore Amenities</td><td>Image hover zoom</td><td>Feels like modern comfort inside nature.</td></tr>
+              <tr><td>09</td><td>Furnishing</td><td>Warm interiors grid.</td><td>Download Furnishing List</td><td>Subtle reveal</td><td>Buyer understands ready-to-stay value.</td></tr>
+              <tr><td>10</td><td>Gallery</td><td>Journey-led image grid.</td><td>Open Gallery / Request Site Visit</td><td>Modal preview + parallax optional</td><td>Gallery feels curated, not random.</td></tr>
+              <tr><td>11</td><td>Owner Kit</td><td>Dark premium CTA vault.</td><td>Send on WhatsApp, Request Callback</td><td>Lead modal</td><td>Main conversion block is obvious.</td></tr>
+              <tr><td>12</td><td>FAQ/Footer</td><td>Accordion + legal/footer.</td><td>WhatsApp / Call</td><td>Accordion</td><td>Trust, disclaimers and contact are clear.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="content">
+        <div class="section-title"><div class="num">07</div><h2>Content Rules</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Voice</h3>
+            <p>Speak like a calm premium real estate advisor. Not like a discount broker. The buyer is either buying a second home, evaluating rental potential, or making a family lifestyle decision.</p>
+            <ul>
+              <li>Use: “fully furnished holiday home”</li>
+              <li>Use: “Kasauli hill retreat”</li>
+              <li>Use: “owner kit”</li>
+              <li>Use: “rental-income details”</li>
+              <li>Use: “site visit assistance”</li>
+            </ul>
+          </div>
+          <div class="card warning">
+            <h3>Avoid</h3>
+            <ul>
+              <li>“Best deal”, “cheap”, “lowest price”</li>
+              <li>Overusing “assured return” without terms</li>
+              <li>Overpromising rental income</li>
+              <li>Too much text inside visual cards</li>
+              <li>All-caps screaming copy</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="assets">
+        <div class="section-title"><div class="num">08</div><h2>Asset Direction</h2></div>
+        <div class="grid-3">
+          <div class="card"><h3>Hero Visual</h3><p>Real Kasauli forest / project render with sunlight or mist. Use video only if optimized and under performance budget.</p></div>
+          <div class="card"><h3>Interior Visual</h3><p>Warm furnished interior: bed, seating, kitchenette, balcony, natural light. Avoid cold empty rooms.</p></div>
+          <div class="card"><h3>Amenity Visual</h3><p>Clubhouse, heated pool, gym, spa, meditation, kids play. Show modern comfort inside nature.</p></div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3>Image naming convention</h3>
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('assetNames')">Copy</button>
+<pre id="assetNames"><code>/public/nestling-woods/
+  hero-kasauli-forest-sunlight.webp
+  hero-kasauli-forest-mist-mobile.webp
+  studio-suite-interior.webp
+  one-bhk-suite-interior.webp
+  clubhouse-exterior.webp
+  heated-pool.webp
+  valley-view-balcony.webp
+  location-kumarhatti-nahan-road.webp
+  rera-approval-card.webp</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="tracking">
+        <div class="section-title"><div class="num">09</div><h2>CTA + Tracking</h2></div>
+        <div class="card">
+          <h3>Events developer must fire</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Action</th><th>Event Name</th><th>Where</th></tr>
+              <tr><td>Hero offer click</td><td><code>hero_unlock_offer_click</code></td><td>Hero primary CTA</td></tr>
+              <tr><td>Owner kit click</td><td><code>owner_kit_click</code></td><td>Hero + final CTA</td></tr>
+              <tr><td>Studio price click</td><td><code>studio_price_click</code></td><td>Studio tab</td></tr>
+              <tr><td>1 BHK price click</td><td><code>onebhk_price_click</code></td><td>1 BHK tab</td></tr>
+              <tr><td>WhatsApp click</td><td><code>whatsapp_click</code></td><td>All WhatsApp buttons</td></tr>
+              <tr><td>Lead form submit</td><td><code>lead_form_submit</code></td><td>Modal form</td></tr>
+              <tr><td>Site visit click</td><td><code>site_visit_click</code></td><td>Location / final CTA</td></tr>
+            </table>
+          </div>
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('trackingJS')">Copy</button>
+<pre id="trackingJS"><code>function trackEvent(eventName, params = {}) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: eventName,
+    project: "Nestling Woods",
+    page_type: "landing_page",
+    ...params
+  });
+
+  if (window.gtag) {
+    window.gtag("event", eventName, params);
+  }
+
+  if (window.fbq) {
+    window.fbq("trackCustom", eventName, params);
+  }
+}
+
+document.querySelectorAll("[data-track]").forEach(el => {
+  el.addEventListener("click", () => {
+    trackEvent(el.dataset.track, {
+      cta_text: el.textContent.trim(),
+      section: el.dataset.section || "unknown"
+    });
+  });
+});</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="responsive">
+        <div class="section-title"><div class="num">10</div><h2>Responsive Rules</h2></div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Breakpoint</th><th>Rules</th></tr>
+            <tr><td>Desktop ≥ 1024px</td><td>Max container 1180px. Hero 2-column. Header sticky. CTA buttons visible in header.</td></tr>
+            <tr><td>Tablet 768-1023px</td><td>Stack hero. Hide desktop nav if crowded. Use hamburger. Grids become 2-column or 1-column.</td></tr>
+            <tr><td>Mobile ≤ 767px</td><td>All sections 1-column. Sticky bottom CTA must show Unlock Price + WhatsApp Kit. Header height compact. Avoid horizontal overflow.</td></tr>
+            <tr><td>Small Mobile ≤ 380px</td><td>Hero H1 44-48px max. Buttons full width. Reduce section padding.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="qa">
+        <div class="section-title"><div class="num">11</div><h2>QA Checklist</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Functionality</h3>
+            <div class="checklist">
+              <label class="check"><input type="checkbox"> Sticky header works and does not cover sections.</label>
+              <label class="check"><input type="checkbox"> All menu anchors scroll correctly.</label>
+              <label class="check"><input type="checkbox"> Lead modal opens from every CTA.</label>
+              <label class="check"><input type="checkbox"> Modal closes on outside click and Escape key.</label>
+              <label class="check"><input type="checkbox"> Studio / 1 BHK tabs work.</label>
+              <label class="check"><input type="checkbox"> Gallery modal works.</label>
+              <label class="check"><input type="checkbox"> FAQ accordion works.</label>
+              <label class="check"><input type="checkbox"> WhatsApp links open with correct number.</label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Design + Performance</h3>
+            <div class="checklist">
+              <label class="check"><input type="checkbox"> No gold-led theme used.</label>
+              <label class="check"><input type="checkbox"> Page feels bright, green, misty and premium.</label>
+              <label class="check"><input type="checkbox"> Mobile sticky CTA visible.</label>
+              <label class="check"><input type="checkbox"> Images compressed to WebP/AVIF.</label>
+              <label class="check"><input type="checkbox"> Parallax disabled/reduced for prefers-reduced-motion.</label>
+              <label class="check"><input type="checkbox"> Lighthouse mobile performance target ≥ 90.</label>
+              <label class="check"><input type="checkbox"> RERA and terms/disclaimer visible.</label>
+              <label class="check"><input type="checkbox"> No spelling mistakes.</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="handover">
+        <div class="section-title"><div class="num">12</div><h2>Final Handover Instructions</h2></div>
+        <div class="card dark-card">
+          <h3>Developer must deliver these files</h3>
+          <ul>
+            <li>Final deployed landing page URL</li>
+            <li>Source code repository or ZIP</li>
+            <li>Image asset folder with optimized images</li>
+            <li>CTA/event map confirmation</li>
+            <li>Mobile screenshots: 375px, 390px, 430px</li>
+            <li>Desktop screenshots: 1440px and 1920px</li>
+            <li>Form submission test proof</li>
+            <li>WhatsApp click test proof</li>
+            <li>Lighthouse report screenshot</li>
+          </ul>
+          <p>Final acceptance should happen only after the page feels premium on mobile. Mobile is more important than desktop because most ad traffic will come from mobile.</p>
+        </div>
+      </section>
+
+      <section id="performance">
+        <div class="section-title"><div class="num">13</div><h2>Performance Vitals — Mandatory</h2></div>
+
+        <div class="grid-2">
+          <div class="card success">
+            <h3>Core Web Vitals Targets</h3>
+            <p>The page must be built for mobile ad traffic first. Do not approve the page unless these targets are met or very close.</p>
+            <div class="table-wrap">
+              <table>
+                <tr><th>Metric</th><th>Target</th><th>Meaning</th></tr>
+                <tr><td>LCP</td><td>≤ 2.5 seconds</td><td>Main hero content / visual loads quickly.</td></tr>
+                <tr><td>INP</td><td>≤ 200 ms</td><td>Buttons, tabs, modals and menu feel instant.</td></tr>
+                <tr><td>CLS</td><td>≤ 0.1</td><td>No layout jump while images/fonts load.</td></tr>
+                <tr><td>FCP</td><td>≤ 1.8 seconds</td><td>First visible paint should appear fast.</td></tr>
+                <tr><td>TTFB</td><td>≤ 800 ms</td><td>Server response should be fast.</td></tr>
+                <tr><td>Lighthouse Mobile</td><td>90+</td><td>Target score for mobile performance.</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="card warning">
+            <h3>What can destroy performance</h3>
+            <ul>
+              <li>Heavy uncompressed hero video.</li>
+              <li>Large PNG/JPG images instead of WebP/AVIF.</li>
+              <li>Too many animation libraries.</li>
+              <li>Loading all gallery images immediately.</li>
+              <li>Using multiple font families and too many font weights.</li>
+              <li>Parallax running aggressively on mobile.</li>
+              <li>Third-party scripts firing before page becomes usable.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:18px">
+          <div class="card">
+            <h3>Hero / LCP Rules</h3>
+            <ul>
+              <li>Hero image must be optimized and preloaded.</li>
+              <li>Use AVIF/WebP hero image, not PNG.</li>
+              <li>Use separate mobile hero image.</li>
+              <li>Set explicit width/height or aspect-ratio.</li>
+              <li>Do not lazy-load the first hero image.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Images / Gallery Rules</h3>
+            <ul>
+              <li>Use WebP/AVIF for all visuals.</li>
+              <li>Lazy-load below-the-fold images.</li>
+              <li>Use responsive srcset sizes.</li>
+              <li>Compress gallery images below 180 KB where possible.</li>
+              <li>Use blur placeholder or dominant background colour.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>JavaScript Rules</h3>
+            <ul>
+              <li>Use vanilla JS for simple interactions where possible.</li>
+              <li>Do not add heavy animation libraries unless required.</li>
+              <li>Defer non-critical scripts.</li>
+              <li>Parallax must use requestAnimationFrame.</li>
+              <li>Disable or reduce parallax for mobile and reduced-motion users.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Performance Implementation Snippets</h3>
+
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('heroImagePerf')">Copy</button>
+<pre id="heroImagePerf"><code>&lt;!-- Preload only the main hero image --&gt;
+&lt;link
+  rel="preload"
+  as="image"
+  href="/nestling-woods/hero-kasauli-forest-sunlight.webp"
+  imagesrcset="/nestling-woods/hero-kasauli-forest-sunlight-mobile.webp 640w,
+               /nestling-woods/hero-kasauli-forest-sunlight.webp 1440w"
+  imagesizes="100vw"
+/&gt;
+
+&lt;picture&gt;
+  &lt;source
+    srcset="/nestling-woods/hero-kasauli-forest-sunlight-mobile.webp"
+    media="(max-width: 640px)"
+    type="image/webp"
+  /&gt;
+  &lt;img
+    src="/nestling-woods/hero-kasauli-forest-sunlight.webp"
+    alt="Nestling Woods Kasauli forest hill home view"
+    width="1440"
+    height="900"
+    fetchpriority="high"
+    decoding="async"
+  /&gt;
+&lt;/picture&gt;</code></pre>
+          </div>
+
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('lazyImagePerf')">Copy</button>
+<pre id="lazyImagePerf"><code>&lt;img
+  src="/nestling-woods/clubhouse-exterior.webp"
+  alt="Nestling Woods clubhouse lifestyle amenities"
+  width="900"
+  height="620"
+  loading="lazy"
+  decoding="async"
+/&gt;</code></pre>
+          </div>
+
+          <div class="codebox">
+            <button class="copy" onclick="copyCode('reducedMotionPerf')">Copy</button>
+<pre id="reducedMotionPerf"><code>const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+if (!reduceMotion && !isMobile) {
+  // Run desktop parallax only.
+  startParallax();
+} else {
+  // Keep static backgrounds for better mobile performance and accessibility.
+  document.documentElement.classList.add("reduced-motion");
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Performance Acceptance Checklist</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"> Lighthouse mobile performance score is 90+ or developer explains exact reason if lower.</label>
+            <label class="check"><input type="checkbox"> LCP is ≤ 2.5s on mobile test.</label>
+            <label class="check"><input type="checkbox"> CLS is ≤ 0.1; no section jumps after load.</label>
+            <label class="check"><input type="checkbox"> INP is ≤ 200ms; buttons, menu, tabs and modals feel instant.</label>
+            <label class="check"><input type="checkbox"> Hero image is preloaded and not lazy-loaded.</label>
+            <label class="check"><input type="checkbox"> All below-the-fold images are lazy-loaded.</label>
+            <label class="check"><input type="checkbox"> All images are WebP/AVIF and properly sized.</label>
+            <label class="check"><input type="checkbox"> No unnecessary animation libraries are added.</label>
+            <label class="check"><input type="checkbox"> Parallax is disabled/reduced on mobile and reduced-motion settings.</label>
+            <label class="check"><input type="checkbox"> GTM / Meta Pixel / analytics scripts are loaded without blocking the initial render.</label>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('menuBtn')?.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const tab=btn.dataset.tab;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.id === tab));
+    });
+  });
+
+  function copyText(text){
+    navigator.clipboard.writeText(text);
+    showToast(text + ' copied');
+  }
+  function copyCode(id){
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    showToast('Code copied');
+  }
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(window.toastTimer);
+    window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+  }
+
+  const navLinks = document.querySelectorAll('.nav a');
+  const sections = [...document.querySelectorAll('section[id]')];
+
+  function activeNav(){
+    let current = sections[0]?.id;
+    sections.forEach(s=>{
+      if(window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', activeNav);
+  activeNav();
+
+  const demo = document.getElementById('parallaxDemo');
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(demo && !reduceMotion){
+    demo.addEventListener('mousemove', (e)=>{
+      const r = demo.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      demo.querySelectorAll('[data-speed]').forEach(layer=>{
+        const s = parseFloat(layer.dataset.speed || 0);
+        layer.style.transform = `translate3d(${x*s*42}px, ${y*s*42}px, 0)`;
+      });
+    });
+    demo.addEventListener('mouseleave', ()=>{
+      demo.querySelectorAll('[data-speed]').forEach(layer=>layer.style.transform='translate3d(0,0,0)');
+    });
+  }
+</script>
+</body>
+</html>

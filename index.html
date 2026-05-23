@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nestling Woods Kasauli - fully furnished Studio and 1 BHK holiday homes in a forest light estate.">
+  <title>Nestling Woods | Kasauli Holiday Homes</title>
+  <link rel="icon" href="assets/images/nestingFav.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canopy: "#08251C",
+            pine: "#14543C",
+            fern: "#3E8C5A",
+            moss: "#7FA66A",
+            sunlight: "#F7F1D2",
+            mist: "#EEF3EA",
+            cloud: "#FAFBF5",
+            stone: "#343D36"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"]
+          },
+          boxShadow: {
+            forest: "0 24px 70px rgba(8,37,28,.24)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media.css">
+</head>
+<body class="bg-cloud font-sans text-stone">
+  <header class="site-header fixed inset-x-0 top-0 z-50">
+    <div class="top-strip border-b border-white/10 bg-[#06140f]/95 text-[11px] tracking-[.28em] text-white/70">
+      <div class="mx-auto flex h-8 max-w-[1180px] items-center justify-between px-5">
+        <p class="hidden items-center gap-2 sm:flex">Rera No: HPRERASOL2024097/P</p>
+        <p class="sm:hidden">Rera No: HPRERASOL2024097/P</p>
+        <div class="flex items-center gap-5 tracking-[.18em]">
+          <a href="tel:+919697300066" class="hidden text-white/75 transition hover:text-white md:inline-flex">+91 96973-00066</a>
+          <a href="https://wa.me/917009247378" target="_blank" rel="noopener noreferrer" class="rounded-full border border-fern/70 px-3 py-1 font-semibold tracking-[.22em] text-[#31d987] transition hover:bg-fern/15" data-track="whatsapp_click" data-section="header">+91 70092-47378</a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav bg-[#080b08]/92 backdrop-blur-xl">
+      <div class="mx-auto flex h-[68px] max-w-[1180px] items-center justify-between px-5">
+        <a href="#" class="flex items-center" aria-label="Nestling Woods home">
+          <img class="site-logo" src="assets/images/logo01.svg" alt="Nestling Woods">
+        </a>
+
+        <div class="desktop-nav hidden items-center gap-7 text-[12px] font-semibold uppercase tracking-[.26em] lg:flex">
+          <a href="#about">About</a>
+          <a href="#plans">Plans</a>
+          <a href="#location">Location</a>
+          <a href="#price">Price</a>
+          <a href="#amenities">Amenities</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <button class="menu-toggle grid h-12 w-12 place-items-center rounded-full border border-white/24 text-white" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-panel bg-[#080b08]/97 px-5 py-5 text-white lg:hidden" aria-hidden="true">
+      <div class="grid gap-4 text-sm font-semibold uppercase tracking-[.22em]">
+        <a href="#about">About</a>
+        <a href="#plans">Plans</a>
+        <a href="#location">Location</a>
+        <a href="#price">Price</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero relative flex h-[100svh] max-h-[100svh] items-center overflow-hidden pt-[100px]" id="home">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+        <source src="assets/images/banner01.mp4" type="video/mp4">
+      </video>
+      <div class="hero-wash"></div>
+      <div class="hero-mist"></div>
+
+      <div class="relative z-10 mx-auto w-full max-w-[1180px] px-5 py-8">
+        <div class="hero-card max-w-[680px] rounded-[24px] border border-white/18 p-6 shadow-forest md:p-7">
+          <p class="mb-4 text-[11px] font-black uppercase tracking-[.26em] text-sunlight md:text-[12px]">Kasauli Forest Homes | Fully Furnished</p>
+          <h1 class="max-w-[660px] text-[42px] font-semibold leading-[.98] tracking-[-.055em] text-white sm:text-[56px] lg:text-[64px]">
+            Live closer to mist, sunlight & the Kasauli woods
+          </h1>
+          <p class="mt-4 max-w-[600px] text-[15px] font-semibold leading-7 text-white/86 md:text-base">
+            Own a calm hill retreat with fully furnished Studio and 1 BHK holiday homes, owner kit access, rental-income details and guided site visit assistance.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <span class="hero-chip">Studio & 1 BHK</span>
+            <span class="hero-chip">Owner Kit</span>
+            <span class="hero-chip">Site Visit Assistance</span>
+            <span class="hero-chip">Rental Details</span>
+          </div>
+
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <button class="btn btn-primary" type="button" data-track="hero_unlock_offer_click" data-section="hero">Unlock Current Offer</button>
+            <a class="btn btn-whatsapp" href="https://wa.me/917009247378?text=Hi%2C%20please%20send%20me%20the%20Nestling%20Woods%20owner%20kit." target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-section="hero">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="snapshot-section" id="snapshot">
+      <div class="snapshot-inner">
+        <h2>Project Snapshot</h2>
+
+        <div class="snapshot-grid">
+          <article class="snapshot-card">
+            <div class="snapshot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 20V5.8C6 4.8 6.8 4 7.8 4h8.4c1 0 1.8.8 1.8 1.8V20"/><path d="M4 20h16"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h2M13 16h2"/></svg>
+            </div>
+            <span>Configuration</span>
+            <strong><span class="count" data-count="2">0</span> Types<br>Studio / 1 BHK</strong>
+          </article>
+
+          <article class="snapshot-card">
+            <div class="snapshot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z"/><path d="M6 12.5 12 16l6-3.5"/><path d="M6 16.5 12 20l6-3.5"/></svg>
+            </div>
+            <span>Product</span>
+            <strong><span class="count" data-count="100">0</span>%<br>Furnished</strong>
+          </article>
+
+          <article class="snapshot-card">
+            <div class="snapshot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 0 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            </div>
+            <span>Location</span>
+            <strong>Kasauli<br>Hill Retreat</strong>
+          </article>
+
+          <article class="snapshot-card">
+            <div class="snapshot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 20V9"/><path d="M17 20V9"/><path d="M4 20h16"/><path d="M5 9h14l-7-5-7 5Z"/><path d="M10 13h4"/></svg>
+            </div>
+            <span>Buyer Fit</span>
+            <strong><span class="count" data-count="2">0</span> Buyer<br>Profiles</strong>
+          </article>
+
+          <article class="snapshot-card">
+            <div class="snapshot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3v4M16 3v4"/><path d="M5 6h14c1 0 2 .9 2 2v11c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2Z"/><path d="M7 11h10"/><path d="m8 16 2 2 5-5"/></svg>
+            </div>
+            <span>Visit</span>
+            <strong>Site Visit<br>Assistance</strong>
+          </article>
+
+          <article class="snapshot-card">
+            <div class="snapshot-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.9 8.4 7 10 4.1-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.6"/></svg>
+            </div>
+            <span>RERA Number</span>
+            <strong>HPRERASOL<br>2024097/P</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
