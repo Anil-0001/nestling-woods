@@ -27,9 +27,43 @@
   }
 
   .about-copy {
-    max-height: 300px;
+    max-height: 220px;
+    font-size: 15px;
+    line-height: 1.56;
+  }
+
+  .about-visual,
+  .about-content {
+    min-height: 0;
+  }
+
+  .about-visual > .about-image {
+    min-height: 205px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .about-highlight {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .about-highlight:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .about-highlight:nth-child(n + 2) {
+    border-top: 0;
+  }
+
+  .about-highlight h3 {
     font-size: 16px;
-    line-height: 1.62;
+  }
+
+  .about-highlight p {
+    font-size: 14px;
   }
 
   .story-section {
