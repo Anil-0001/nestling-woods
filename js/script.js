@@ -389,9 +389,9 @@ const priceOptionContent = {
     text: "Current base offer visible after owner-kit unlock."
   },
   payment: {
-    label: "Payment Plan",
+    label: "Selected Product Price",
     lockedValue: "Locked",
-    unlockedValue: "Payment Plan Ready",
+    unlockedValue: "\u20B92.37 Cr*",
     text: "Owner-kit flow includes latest payment structure."
   },
   availability: {
@@ -1144,6 +1144,128 @@ bindShowcaseCards();
     }
   }
 
+})();
+
+
+/* ============================================================
+   Section 14 Amenities tabs
+   ============================================================ */
+(function () {
+  const grid = document.getElementById("nwAmenitiesGrid");
+  const tabs = document.querySelectorAll("[data-amenity-tab]");
+  if (!grid || !tabs.length) return;
+
+  const amenityData = {
+    all: [
+      {
+        title: "Clubhouse Lounge",
+        icon: "fa-house-chimney-window",
+        img: "assets/images/partysection14.png",
+        alt: "Nestling Woods clubhouse lounge"
+      },
+      {
+        title: "Fitness Studio",
+        icon: "fa-dumbbell",
+        img: "assets/images/gymsection14.png",
+        alt: "Nestling Woods fitness studio"
+      },
+      {
+        title: "Landscaped Gardens",
+        icon: "fa-tree",
+        img: "assets/images/hillssection14.jpg",
+        alt: "Nestling Woods landscaped gardens"
+      },
+      {
+        title: "Kids Play Zone",
+        icon: "fa-child-reaching",
+        img: "assets/images/kidssection14.png",
+        alt: "Nestling Woods kids play zone"
+      },
+      {
+        title: "Indoor Pool / Spa",
+        icon: "fa-water-ladder",
+        img: "assets/images/swimmingsection14.png",
+        alt: "Nestling Woods indoor pool and spa"
+      },
+      {
+        title: "Security & Convenience",
+        icon: "fa-shield-halved",
+        img: "assets/images/securitysection14.jpg",
+        alt: "Nestling Woods security and convenience"
+      }
+    ],
+    wellness: [
+      {
+        title: "Fitness Studio",
+        icon: "fa-dumbbell",
+        img: "assets/images/gymsection14.png",
+        alt: "Nestling Woods fitness studio"
+      },
+      {
+        title: "Indoor Pool / Spa",
+        icon: "fa-water-ladder",
+        img: "assets/images/swimmingsection14.png",
+        alt: "Nestling Woods indoor pool and spa"
+      }
+    ],
+    recreation: [
+      {
+        title: "Clubhouse Lounge",
+        icon: "fa-house-chimney-window",
+        img: "assets/images/partysection14.png",
+        alt: "Nestling Woods clubhouse lounge"
+      },
+      {
+        title: "Kids Play Zone",
+        icon: "fa-child-reaching",
+        img: "assets/images/kidssection14.png",
+        alt: "Nestling Woods kids play zone"
+      },
+      {
+        title: "Landscaped Gardens",
+        icon: "fa-tree",
+        img: "assets/images/hillssection14.jpg",
+        alt: "Nestling Woods landscaped gardens"
+      }
+    ],
+    security: [
+      {
+        title: "Security & Convenience",
+        icon: "fa-shield-halved",
+        img: "assets/images/securitysection14.jpg",
+        alt: "Nestling Woods security and convenience"
+      }
+    ]
+  };
+
+  function renderAmenities(type) {
+    const items = amenityData[type] || amenityData.all;
+
+    tabs.forEach((tab) => {
+      const active = tab.dataset.amenityTab === type;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    grid.innerHTML = items.map((item) => `
+      <article class="nw-amenity-card">
+        <img src="${item.img}" alt="${item.alt}" loading="lazy">
+        <div class="nw-amenity-card-caption">
+          <i class="fa-solid ${item.icon}" aria-hidden="true"></i>
+          <span>${item.title}</span>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  tabs.forEach((tab) => {
+    const activate = () => renderAmenities(tab.dataset.amenityTab);
+    tab.addEventListener("click", activate);
+    tab.addEventListener("click", activate);
+    tab.addEventListener("focus", activate);
+  });
+
+  renderAmenities("all");
 })();
 
 
