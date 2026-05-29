@@ -787,14 +787,25 @@ if (specCards.length) {
   setSpec(activeSpecIndex);
   restartSpecAuto();
 }
+/* =========================================================
+   VISUAL SHOWCASE SECTION JS
+   ========================================================= */
 
 const showcaseTabs = [...document.querySelectorAll("[data-showcase-tab]")];
 const showcaseGrid = document.getElementById("showcaseGrid");
+const showcaseDots = document.getElementById("showcaseDots");
 const showcaseDescription = document.getElementById("showcaseDescription");
+
 const showcaseModal = document.getElementById("showcaseModal");
 const showcaseModalClose = document.getElementById("showcaseModalClose");
 const showcaseModalMedia = document.getElementById("showcaseModalMedia");
 const showcaseModalTitle = document.getElementById("showcaseModalTitle");
+const showcaseModalText = document.getElementById("showcaseModalText");
+const showcaseModalCategory = document.getElementById("showcaseModalCategory");
+const showcaseModalViewing = document.getElementById("showcaseModalViewing");
+
+const showcasePrev = document.querySelector(".showcase-prev");
+const showcaseNext = document.querySelector(".showcase-next");
 
 const showcaseExpandIcon = `
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -810,54 +821,71 @@ const showcaseExpandIcon = `
 
 const showcaseData = {
   sample: {
+    category: "Sample Flat",
     description: "<strong>Sample Flat:</strong> Furnished Studio and 1 BHK mood visuals showing kitchen, lounge, bedroom and bath quality for holiday-home buyers.",
     items: [
-      ["Modular Island Kitchen", "assets/images/sampleflatkitchensection12.png", "image"],
-      ["Sunlit Living Lounge", "assets/images/sampleflatsunlightsection12.webp", "image"],
-      ["Luxury Bathroom Suite", "assets/images/sampleflatbathroomsection12.webp", "image"],
-      ["Family Living Area", "assets/images/sampleflatfamilysection12.webp", "image"],
-      ["Premium Lounge Interior", "assets/images/sampleflatluxuryinteriorsection12.webp", "image"],
-      ["Classic Bedroom Finish", "assets/images/sampleflatbedroomsection12.webp", "image"]
+      ["Modular Island Kitchen", "assets/images/sampleflatkitchensection12.png", "image", "A practical island kitchen visual showing storage, counters and furnished daily-use planning."],
+      ["Sunlit Living Lounge", "assets/images/sampleflatsunlightsection12.webp", "image", "A bright living lounge visual with natural light, soft furnishing and holiday-home comfort."],
+      ["Luxury Bathroom Suite", "assets/images/sampleflatbathroomsection12.webp", "image", "A premium bath visual showing finish quality, lighting and modern surface detailing."],
+      ["Family Living Area", "assets/images/sampleflatfamilysection12.webp", "image", "A spacious family area visual with open proportions and furnished comfort."],
+      ["Premium Lounge Interior", "assets/images/sampleflatluxuryinteriorsection12.webp", "image", "A refined lounge view showing material depth, curated lighting and comfortable proportions."],
+      ["Classic Bedroom Finish", "assets/images/sampleflatbedroomsection12.webp", "image", "A calm bedroom visual showing ready-to-stay furnishing and soft interior mood."]
     ]
   },
   walkthrough: {
+    category: "Walkthrough",
     description: "<strong>Walkthrough:</strong> A guided visual journey from arrival to suite interiors, amenities and owner experience.",
     items: [
-      ["Project Walkthrough Preview", "assets/images/projectWalkThrough.mp4", "video"]
+      ["Project Walkthrough Preview", "assets/images/projectWalkThrough.mp4", "video", "A guided walkthrough preview for understanding the complete project experience."]
     ]
   },
   exterior: {
+    category: "Exterior",
     description: "<strong>Exterior:</strong> Elevation, tower language, landscape mood, arrival and outdoor experience around Nestling Woods.",
     items: [
-      ["Forest-Facing Elevation", "assets/images/extiriorsection.webp", "image"],
-      ["Arrival Driveway", "assets/images/extiriorsection2.webp", "image"],
-      ["Tower & Landscape View", "assets/images/extiriorsection3.webp", "image"],
-      ["Evening Exterior Mood", "assets/images/extiriorsection4.webp", "image"],
-      ["Clubhouse Outside View", "assets/images/extiriorsection5.webp", "image"],
-      ["Misty Kasauli Setting", "assets/images/extiriorsection6.webp", "image"]
+      ["Forest-Facing Elevation", "assets/images/extiriorsection.webp", "image", "Exterior elevation visual with forest-facing project mood."],
+      ["Arrival Driveway", "assets/images/extiriorsection2.webp", "image", "Arrival driveway visual showing approach and entry experience."],
+      ["Tower & Landscape View", "assets/images/extiriorsection3.webp", "image", "Tower and landscape view showing project scale and outdoor planning."],
+      ["Evening Exterior Mood", "assets/images/extiriorsection4.webp", "image", "Evening exterior visual with warm lighting and premium arrival feel."],
+      ["Clubhouse Outside View", "assets/images/extiriorsection5.webp", "image", "Clubhouse exterior view showing lifestyle and amenity presence."],
+      ["Misty Kasauli Setting", "assets/images/extiriorsection6.webp", "image", "Misty setting visual showing hill-home atmosphere and surrounding mood."]
     ]
   },
   construction: {
+    category: "Construction",
     description: "<strong>Construction:</strong> Progress visuals, site status, structure updates and milestone documentation for trust-building.",
     update: "Last Updated: May 15, 2026 - 85% Construction Complete",
     items: [
-      ["Current Site Progress", "assets/images/construction1.webp", "image"],
-      ["Tower Work Update", "assets/images/construction2.webp", "image"],
-      ["Structure Progress", "assets/images/construction3.webp", "image"],
-      ["Site Activity View", "assets/images/construction4.webp", "image"],
-      ["Milestone Documentation", "assets/images/construction5.webp", "image"],
-      ["Construction Status Proof", "assets/images/construction6.webp", "image"]
+      ["Current Site Progress", "assets/images/construction1.webp", "image", "Current construction progress visual for site-status clarity."],
+      ["Tower Work Update", "assets/images/construction2.webp", "image", "Tower work update showing ongoing project development."],
+      ["Structure Progress", "assets/images/construction3.webp", "image", "Structure progress visual for buyer trust and documentation."],
+      ["Site Activity View", "assets/images/construction4.webp", "image", "Active site-work visual showing construction movement."],
+      ["Milestone Documentation", "assets/images/construction5.webp", "image", "Milestone documentation visual for progress verification."],
+      ["Construction Status Proof", "assets/images/construction6.webp", "image", "Construction status proof visual for buyer confidence."]
     ]
   }
 };
 
-function createShowcaseCard([title, src, type]) {
+let activeShowcaseType = "sample";
+let activeMobileSlide = 0;
+
+function isShowcaseMobile() {
+  return window.matchMedia("(max-width: 760px)").matches;
+}
+
+function createShowcaseCard(item, index) {
+  const [title, src, type, text] = item;
   const media = type === "video"
     ? `<video src="${src}" muted playsinline preload="metadata"></video><span class="showcase-play" aria-hidden="true"></span>`
-    : `<img src="${src}" alt="${title}">`;
+    : `<img src="${src}" alt="${title}" loading="lazy" decoding="async">`;
 
   return `
-    <article class="showcase-card ${type === "video" ? "showcase-card-video" : ""}" data-showcase-title="${title}" data-showcase-src="${src}" data-showcase-type="${type}" tabindex="0">
+    <article class="showcase-card ${index === 0 ? "is-mobile-active" : ""} ${type === "video" ? "showcase-card-video" : ""}"
+      data-showcase-title="${title}"
+      data-showcase-src="${src}"
+      data-showcase-type="${type}"
+      data-showcase-text="${text}"
+      tabindex="0">
       ${media}
       <div class="showcase-caption">
         <strong>${title}</strong>
@@ -866,460 +894,367 @@ function createShowcaseCard([title, src, type]) {
     </article>`;
 }
 
-function openShowcaseModal(title, src, type) {
-  if (!showcaseModal || !showcaseModalMedia || !showcaseModalTitle) return;
+function renderShowcaseDots(count) {
+  if (!showcaseDots) return;
+
+  showcaseDots.innerHTML = Array.from({ length: count }, (_, index) => {
+    return `<button class="showcase-dot ${index === 0 ? "is-active" : ""}" type="button" aria-label="Show image ${index + 1}" data-showcase-dot="${index}"></button>`;
+  }).join("");
+
+  document.querySelectorAll("[data-showcase-dot]").forEach((dot) => {
+    dot.addEventListener("click", () => updateMobileSlide(Number(dot.dataset.showcaseDot)));
+  });
+}
+
+function updateMobileSlide(index) {
+  const cards = [...document.querySelectorAll(".showcase-card")];
+  if (!cards.length) return;
+
+  activeMobileSlide = (index + cards.length) % cards.length;
+
+  cards.forEach((card, i) => {
+    card.classList.toggle("is-mobile-active", i === activeMobileSlide);
+  });
+
+  document.querySelectorAll(".showcase-dot").forEach((dot, i) => {
+    dot.classList.toggle("is-active", i === activeMobileSlide);
+  });
+}
+
+function openShowcaseModal(card) {
+  const title = card.dataset.showcaseTitle;
+  const src = card.dataset.showcaseSrc;
+  const type = card.dataset.showcaseType;
+  const text = card.dataset.showcaseText || "Full visual preview for this gallery item.";
+  const category = showcaseData[activeShowcaseType]?.category || "Project Gallery";
 
   showcaseModalMedia.innerHTML = type === "video"
     ? `<video src="${src}" controls autoplay playsinline></video>`
     : `<img src="${src}" alt="${title}">`;
+
   showcaseModalTitle.textContent = title;
+  showcaseModalText.textContent = text;
+  showcaseModalCategory.textContent = category;
+  showcaseModalViewing.textContent = type === "video" ? "Video Preview" : "Full Image";
+
   showcaseModal.classList.add("is-open");
   showcaseModal.setAttribute("aria-hidden", "false");
-  body.classList.add("showcase-modal-open");
+  document.body.classList.add("showcase-modal-open");
 }
 
 function closeShowcaseModal() {
-  showcaseModal?.classList.remove("is-open");
-  showcaseModal?.setAttribute("aria-hidden", "true");
-  body.classList.remove("showcase-modal-open");
-  if (showcaseModalMedia) showcaseModalMedia.innerHTML = "";
+  showcaseModal.classList.remove("is-open");
+  showcaseModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("showcase-modal-open");
+  showcaseModalMedia.innerHTML = "";
 }
 
 function bindShowcaseCards() {
   document.querySelectorAll(".showcase-card").forEach((card) => {
-    const open = () => openShowcaseModal(card.dataset.showcaseTitle, card.dataset.showcaseSrc, card.dataset.showcaseType);
-    card.addEventListener("click", open);
+    card.addEventListener("click", () => openShowcaseModal(card));
+
     card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") open();
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openShowcaseModal(card);
+      }
     });
   });
 }
 
-function renderShowcase(type) {
+function renderShowcase(type = "sample") {
   const data = showcaseData[type];
   if (!data || !showcaseGrid || !showcaseDescription) return;
+
+  activeShowcaseType = type;
+  activeMobileSlide = 0;
 
   showcaseTabs.forEach((tab) => {
     const isActive = tab.dataset.showcaseTab === type;
     tab.classList.toggle("is-active", isActive);
     tab.setAttribute("aria-selected", String(isActive));
+
+    if (isActive && isShowcaseMobile()) {
+      tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
   });
 
   showcaseDescription.innerHTML = data.description;
   showcaseGrid.classList.toggle("is-video-grid", type === "walkthrough");
   showcaseGrid.innerHTML = `${data.update ? `<div class="showcase-update">${data.update}</div>` : ""}${data.items.map(createShowcaseCard).join("")}`;
+
+  renderShowcaseDots(data.items.length);
   bindShowcaseCards();
 }
 
 showcaseTabs.forEach((tab) => {
   tab.addEventListener("click", () => renderShowcase(tab.dataset.showcaseTab));
 });
+
+showcasePrev?.addEventListener("click", () => {
+  const index = showcaseTabs.findIndex((tab) => tab.classList.contains("is-active"));
+  renderShowcase(showcaseTabs[(index - 1 + showcaseTabs.length) % showcaseTabs.length].dataset.showcaseTab);
+});
+
+showcaseNext?.addEventListener("click", () => {
+  const index = showcaseTabs.findIndex((tab) => tab.classList.contains("is-active"));
+  renderShowcase(showcaseTabs[(index + 1) % showcaseTabs.length].dataset.showcaseTab);
+});
+
 showcaseModalClose?.addEventListener("click", closeShowcaseModal);
+
 showcaseModal?.addEventListener("click", (event) => {
   if (event.target === showcaseModal) closeShowcaseModal();
 });
+
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && showcaseModal?.classList.contains("is-open")) closeShowcaseModal();
+  if (event.key === "Escape" && showcaseModal?.classList.contains("is-open")) {
+    closeShowcaseModal();
+  }
 });
-bindShowcaseCards();
 
-
-/* ============================================================
-   NESTLING WOODS — LOCATION SECTION JS
-   Handles:
-   1. Location Map / Google Map tab toggle
-   2. Fullscreen lightbox (open / close / keyboard)
-   3. "View detailed area map" button → opens fullscreen
-   4. Body scroll lock when lightbox is open
-   ============================================================ */
+renderShowcase("sample");
+/* =========================================================
+   LOCATION SECTION JS
+   ========================================================= */
 
 (function () {
-  'use strict';
+  "use strict";
 
-  // ── Wait for DOM ──────────────────────────────────────────
-  document.addEventListener('DOMContentLoaded', initLocationSection);
+  const tabs = document.querySelectorAll("[data-nw-loc-tab]");
+  const panelIllus = document.getElementById("nwLocPanelIllustration");
+  const panelGoogle = document.getElementById("nwLocPanelGoogle");
+  const lightbox = document.getElementById("nwLocLightbox");
+  const lightboxImg = document.getElementById("nwLocLightboxImg");
+  const lightboxClose = document.getElementById("nwLocLightboxClose");
+  const fsOpenIllus = document.getElementById("nwLocFullscreenOpen");
+  const fsOpenGoogle = document.getElementById("nwLocFullscreenOpenGoogle");
+  const detailLink = document.getElementById("nwLocDetailMap");
+  const mapImg = document.querySelector(".nw-loc-illus-img");
 
-  // Also init immediately in case DOM is already ready
-  if (document.readyState === 'interactive' || document.readyState === 'complete') {
-    initLocationSection();
-  }
+  if (!tabs.length) return;
 
-  function initLocationSection () {
-    // Prevent double-init
-    if (document.body.dataset.nwLocInit) return;
-    document.body.dataset.nwLocInit = 'true';
-
-    // ── Element references ──────────────────────────────────
-    const tabs         = document.querySelectorAll('[data-nw-loc-tab]');
-    const panelIllus   = document.getElementById('nwLocPanelIllustration');
-    const panelGoogle  = document.getElementById('nwLocPanelGoogle');
-    const lightbox     = document.getElementById('nwLocLightbox');
-    const lightboxImg  = document.getElementById('nwLocLightboxImg');
-    const lightboxClose= document.getElementById('nwLocLightboxClose');
-    const fsOpenIllus  = document.getElementById('nwLocFullscreenOpen');
-    const fsOpenGoogle = document.getElementById('nwLocFullscreenOpenGoogle');
-    const detailLink   = document.getElementById('nwLocDetailMap');
-
-    // ── Guard: exit if section not present on this page ─────
-    if (!panelIllus && !panelGoogle) return;
-
-    // ── 1. TAB TOGGLE ────────────────────────────────────────
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var targetView = tab.dataset.nwLocTab;
-
-        // Update tab states
-        tabs.forEach(function (t) {
-          t.classList.toggle('nw-loc-tab--active', t.dataset.nwLocTab === targetView);
-          t.setAttribute('aria-selected', t.dataset.nwLocTab === targetView ? 'true' : 'false');
-        });
-
-        // Show/hide panels
-        if (targetView === 'illustration') {
-          showPanel(panelIllus);
-          hidePanel(panelGoogle);
-        } else {
-          showPanel(panelGoogle);
-          hidePanel(panelIllus);
-        }
-      });
+  function showPanel(type) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.nwLocTab === type;
+      tab.classList.toggle("nw-loc-tab--active", active);
+      tab.setAttribute("aria-selected", String(active));
     });
 
-    function showPanel (el) {
-      if (!el) return;
-      el.classList.add('nw-loc-panel--active');
-      el.removeAttribute('aria-hidden');
-    }
+    panelIllus?.classList.toggle("nw-loc-panel--active", type === "illustration");
+    panelGoogle?.classList.toggle("nw-loc-panel--active", type === "google");
 
-    function hidePanel (el) {
-      if (!el) return;
-      el.classList.remove('nw-loc-panel--active');
-      el.setAttribute('aria-hidden', 'true');
-    }
-
-    // ── 2. FULLSCREEN LIGHTBOX ───────────────────────────────
-    function openLightbox (imgSrc) {
-      if (!lightbox) return;
-
-      // Use provided src or fallback to the illustration image
-      if (imgSrc && lightboxImg) {
-        lightboxImg.src = imgSrc;
-      }
-
-      lightbox.classList.add('nw-loc-lightbox--open');
-      lightbox.removeAttribute('aria-hidden');
-      document.body.classList.add('nw-loc-modal-open');
-    }
-
-    function closeLightbox () {
-      if (!lightbox) return;
-      lightbox.classList.remove('nw-loc-lightbox--open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('nw-loc-modal-open');
-    }
-
-    // Open from illustration panel fullscreen button
-    if (fsOpenIllus) {
-      fsOpenIllus.addEventListener('click', function () {
-        // Use the actual illustration image src
-        var imgEl = document.querySelector('.nw-loc-illus-img');
-        var src   = imgEl ? imgEl.src : 'assets/images/locationMapsection13';
-        openLightbox(src);
-      });
-    }
-
-    // Open from Google Map panel fullscreen button
-    if (fsOpenGoogle) {
-      fsOpenGoogle.addEventListener('click', function () {
-        // For Google Map panel, show illustration image in lightbox
-        var imgEl = document.querySelector('.nw-loc-illus-img');
-        var src   = imgEl ? imgEl.src : 'assets/images/locationMapsection13';
-        openLightbox(src);
-      });
-    }
-
-    // "View detailed area map" link → opens lightbox
-    if (detailLink) {
-      detailLink.addEventListener('click', function () {
-        var imgEl = document.querySelector('.nw-loc-illus-img');
-        var src   = imgEl ? imgEl.src : 'assets/images/locationMapsection13';
-        openLightbox(src);
-      });
-    }
-
-    // Close button
-    if (lightboxClose) {
-      lightboxClose.addEventListener('click', closeLightbox);
-    }
-
-    // Click outside image to close
-    if (lightbox) {
-      lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
-    }
-
-    // Keyboard: Escape closes lightbox
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && lightbox && lightbox.classList.contains('nw-loc-lightbox--open')) {
-        closeLightbox();
-      }
-    });
-
-    // ── 3. FALLBACK MAP IMAGE ERROR HANDLER ─────────────────
-    // (onerror on the <img> handles showing fallback, but ensure
-    //  fallback div is set to display:flex if needed)
-    var illustImg   = document.querySelector('.nw-loc-illus-img');
-    var illusFallback = document.getElementById('nwLocIllusFallback');
-
-    if (illustImg && illusFallback) {
-      illustImg.addEventListener('error', function () {
-        illustImg.style.display = 'none';
-        illusFallback.style.display = 'flex';
-        // Also remove the absolute positioning requirement for fallback
-        illusFallback.style.position = 'relative';
-        illusFallback.style.minHeight = '500px';
-      });
-
-      // If already broken on load
-      if (illustImg.complete && illustImg.naturalWidth === 0) {
-        illustImg.dispatchEvent(new Event('error'));
-      }
-    }
-
-    // ── 4. INTERSECTION OBSERVER — Card reveal animation ─────
-    if ('IntersectionObserver' in window) {
-      var distCards = document.querySelectorAll('.nw-loc-dist-card');
-
-      distCards.forEach(function (card) {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(22px)';
-        card.style.transition = 'opacity .60s ease, transform .60s ease';
-      });
-
-      var cardObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry, i) {
-          if (entry.isIntersecting) {
-            var el = entry.target;
-            // Stagger delay based on card position in grid
-            var cards = Array.from(distCards);
-            var index = cards.indexOf(el);
-            var delay = (index % 3) * 80; // 80ms stagger per column
-
-            setTimeout(function () {
-              el.style.opacity = '1';
-              el.style.transform = 'translateY(0)';
-            }, delay);
-
-            cardObserver.unobserve(el);
-          }
-        });
-      }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-
-      distCards.forEach(function (card) {
-        cardObserver.observe(card);
-      });
-    }
-
-    // ── 5. MAP STAGE reveal on scroll ────────────────────────
-    if ('IntersectionObserver' in window) {
-      var stage = document.querySelector('.nw-loc-stage');
-      if (stage) {
-        stage.style.opacity = '0';
-        stage.style.transform = 'translateY(30px)';
-        stage.style.transition = 'opacity .70s ease, transform .70s ease';
-
-        var stageObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.style.opacity = '1';
-              entry.target.style.transform = 'translateY(0)';
-              stageObserver.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.10 });
-
-        stageObserver.observe(stage);
-      }
-    }
+    panelIllus?.setAttribute("aria-hidden", String(type !== "illustration"));
+    panelGoogle?.setAttribute("aria-hidden", String(type !== "google"));
   }
 
+  function openLightbox() {
+    if (!lightbox || !lightboxImg) return;
+
+    lightboxImg.src = mapImg?.getAttribute("src") || "assets/images/locationMapsection13.webp";
+    lightbox.classList.add("nw-loc-lightbox--open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("nw-loc-modal-open");
+  }
+
+  function closeLightbox() {
+    lightbox?.classList.remove("nw-loc-lightbox--open");
+    lightbox?.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("nw-loc-modal-open");
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => showPanel(tab.dataset.nwLocTab));
+  });
+
+  fsOpenIllus?.addEventListener("click", openLightbox);
+  fsOpenGoogle?.addEventListener("click", openLightbox);
+  detailLink?.addEventListener("click", openLightbox);
+  lightboxClose?.addEventListener("click", closeLightbox);
+
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && lightbox?.classList.contains("nw-loc-lightbox--open")) {
+      closeLightbox();
+    }
+  });
 })();
 
+/* =========================================================
+   AMENITIES SECTION JS
+   ========================================================= */
 
-/* ============================================================
-   Section 14 Amenities tabs
-   ============================================================ */
 (function () {
   const grid = document.getElementById("nwAmenitiesGrid");
-  const tabs = document.querySelectorAll("[data-amenity-tab]");
+  const dots = document.getElementById("nwAmenitiesDots");
+  const tabs = [...document.querySelectorAll("[data-amenity-tab]")];
+  const prev = document.querySelector(".nw-amenities-prev");
+  const next = document.querySelector(".nw-amenities-next");
+
+  const modal = document.getElementById("nwAmenityModal");
+  const modalImg = document.getElementById("nwAmenityModalImg");
+  const modalLabel = document.getElementById("nwAmenityModalLabel");
+  const modalClose = document.getElementById("nwAmenityModalClose");
+
   if (!grid || !tabs.length) return;
 
   const amenityData = {
     all: [
-      {
-        title: "Clubhouse Lounge",
-        icon: "fa-house-chimney-window",
-        img: "assets/images/partysection14.png",
-        alt: "Nestling Woods clubhouse lounge"
-      },
-      {
-        title: "Fitness Studio",
-        icon: "fa-dumbbell",
-        img: "assets/images/gymsection14.png",
-        alt: "Nestling Woods fitness studio"
-      },
-      {
-        title: "Landscaped Gardens",
-        icon: "fa-tree",
-        img: "assets/images/hillssection14.jpg",
-        alt: "Nestling Woods landscaped gardens"
-      },
-      {
-        title: "Kids Play Zone",
-        icon: "fa-child-reaching",
-        img: "assets/images/kidssection14.png",
-        alt: "Nestling Woods kids play zone"
-      },
-      {
-        title: "Indoor Pool / Spa",
-        icon: "fa-water-ladder",
-        img: "assets/images/swimmingsection14.png",
-        alt: "Nestling Woods indoor pool and spa"
-      },
-      {
-        title: "Security & Convenience",
-        icon: "fa-shield-halved",
-        img: "assets/images/securitysection14.jpg",
-        alt: "Nestling Woods security and convenience"
-      }
+      { title: "Clubhouse Lounge", icon: "fa-house-chimney-window", img: "assets/images/partysection14.png", alt: "Nestling Woods clubhouse lounge" },
+      { title: "Fitness Studio", icon: "fa-dumbbell", img: "assets/images/gymsection14.png", alt: "Nestling Woods fitness studio" },
+      { title: "Landscaped Gardens", icon: "fa-tree", img: "assets/images/hillssection14.jpg", alt: "Nestling Woods landscaped gardens" },
+      { title: "Kids Play Zone", icon: "fa-child-reaching", img: "assets/images/kidssection14.png", alt: "Nestling Woods kids play zone" },
+      { title: "Indoor Pool / Spa", icon: "fa-water-ladder", img: "assets/images/swimmingsection14.png", alt: "Nestling Woods indoor pool and spa" },
+      { title: "Security & Convenience", icon: "fa-shield-halved", img: "assets/images/securitysection14.jpg", alt: "Nestling Woods security and convenience" }
     ],
     wellness: [
-      {
-        title: "Fitness Studio",
-        icon: "fa-dumbbell",
-        img: "assets/images/gymsection14.png",
-        alt: "Nestling Woods fitness studio"
-      },
-      {
-        title: "Indoor Pool / Spa",
-        icon: "fa-water-ladder",
-        img: "assets/images/swimmingsection14.png",
-        alt: "Nestling Woods indoor pool and spa"
-      }
+      { title: "Fitness Studio", icon: "fa-dumbbell", img: "assets/images/gymsection14.png", alt: "Nestling Woods fitness studio" },
+      { title: "Indoor Pool / Spa", icon: "fa-water-ladder", img: "assets/images/swimmingsection14.png", alt: "Nestling Woods indoor pool and spa" }
     ],
     recreation: [
-      {
-        title: "Clubhouse Lounge",
-        icon: "fa-house-chimney-window",
-        img: "assets/images/partysection14.png",
-        alt: "Nestling Woods clubhouse lounge"
-      },
-      {
-        title: "Kids Play Zone",
-        icon: "fa-child-reaching",
-        img: "assets/images/kidssection14.png",
-        alt: "Nestling Woods kids play zone"
-      },
-      {
-        title: "Landscaped Gardens",
-        icon: "fa-tree",
-        img: "assets/images/hillssection14.jpg",
-        alt: "Nestling Woods landscaped gardens"
-      }
+      { title: "Clubhouse Lounge", icon: "fa-house-chimney-window", img: "assets/images/partysection14.png", alt: "Nestling Woods clubhouse lounge" },
+      { title: "Kids Play Zone", icon: "fa-child-reaching", img: "assets/images/kidssection14.png", alt: "Nestling Woods kids play zone" },
+      { title: "Landscaped Gardens", icon: "fa-tree", img: "assets/images/hillssection14.jpg", alt: "Nestling Woods landscaped gardens" }
     ],
     security: [
-      {
-        title: "Security & Convenience",
-        icon: "fa-shield-halved",
-        img: "assets/images/securitysection14.jpg",
-        alt: "Nestling Woods security and convenience"
-      }
+      { title: "Security & Convenience", icon: "fa-shield-halved", img: "assets/images/securitysection14.jpg", alt: "Nestling Woods security and convenience" }
     ]
   };
 
-  function renderAmenities(type) {
+  let activeSlide = 0;
+
+  function renderCards(type = "all") {
     const items = amenityData[type] || amenityData.all;
+    activeSlide = 0;
 
     tabs.forEach((tab) => {
       const active = tab.dataset.amenityTab === type;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
+      if (active && window.innerWidth <= 760) {
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
     });
 
-    grid.innerHTML = items.map((item) => `
-      <article class="nw-amenity-card">
-        <img src="${item.img}" alt="${item.alt}" loading="lazy">
+    grid.innerHTML = items.map((item, index) => `
+      <article class="nw-amenity-card ${index === 0 ? "is-mobile-active" : ""}" data-title="${item.title}" data-img="${item.img}" data-alt="${item.alt}">
+        <img src="${item.img}" alt="${item.alt}" loading="lazy" decoding="async">
         <div class="nw-amenity-card-caption">
           <i class="fa-solid ${item.icon}" aria-hidden="true"></i>
           <span>${item.title}</span>
         </div>
       </article>
     `).join("");
+
+    renderDots(items.length);
+    bindCards();
+  }
+
+  function renderDots(count) {
+    if (!dots) return;
+
+    dots.innerHTML = Array.from({ length: count }, (_, index) =>
+      `<button class="nw-amenity-dot ${index === 0 ? "is-active" : ""}" type="button" data-dot="${index}" aria-label="Show amenity ${index + 1}"></button>`
+    ).join("");
+
+    dots.querySelectorAll("[data-dot]").forEach((dot) => {
+      dot.addEventListener("click", () => updateSlide(Number(dot.dataset.dot)));
+    });
+  }
+
+  function updateSlide(index) {
+    const cards = [...document.querySelectorAll(".nw-amenity-card")];
+    if (!cards.length || !dots) return;
+
+    activeSlide = (index + cards.length) % cards.length;
+
+    cards.forEach((card, i) => card.classList.toggle("is-mobile-active", i === activeSlide));
+    dots.querySelectorAll(".nw-amenity-dot").forEach((dot, i) => dot.classList.toggle("is-active", i === activeSlide));
+  }
+
+  function bindCards() {
+    document.querySelectorAll(".nw-amenity-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (!modal || !modalImg || !modalLabel) return;
+
+        modalImg.src = card.dataset.img;
+        modalImg.alt = card.dataset.alt;
+        modalLabel.textContent = card.dataset.title;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("nw-amenity-modal-open");
+      });
+    });
+  }
+
+  function closeModal() {
+    if (!modal || !modalImg) return;
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("nw-amenity-modal-open");
+    modalImg.src = "";
   }
 
   tabs.forEach((tab) => {
-    const activate = () => renderAmenities(tab.dataset.amenityTab);
-    tab.addEventListener("click", activate);
-    tab.addEventListener("click", activate);
-    tab.addEventListener("focus", activate);
+    tab.addEventListener("click", () => renderCards(tab.dataset.amenityTab));
   });
 
-  renderAmenities("all");
+  prev?.addEventListener("click", () => {
+    const index = tabs.findIndex((tab) => tab.classList.contains("is-active"));
+    renderCards(tabs[(index - 1 + tabs.length) % tabs.length].dataset.amenityTab);
+  });
+
+  next?.addEventListener("click", () => {
+    const index = tabs.findIndex((tab) => tab.classList.contains("is-active"));
+    renderCards(tabs[(index + 1) % tabs.length].dataset.amenityTab);
+  });
+
+  modalClose?.addEventListener("click", closeModal);
+
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal?.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
+  renderCards("all");
 })();
+/* =========================================================
+   SECTION 15 — CONSTRUCTION MILESTONES JS
+   ========================================================= */
 
-
-/* ============================================================
-   Ring animation on scroll into view
-   ============================================================ */
 (function () {
-  const ringFill = document.querySelector('.ring-fill');
-  if (!ringFill) return;
- 
-  const r      = 88;
-  const circ   = 2 * Math.PI * r;          // ≈ 552.92
-  const pct    = 75;
-  const filled = (pct / 100) * circ;       // ≈ 414.69
- 
-  // Start at 0
-  ringFill.style.strokeDasharray  = `0 ${circ}`;
-  ringFill.style.strokeDashoffset = '0';
-  ringFill.style.transition       = 'stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)';
- 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        requestAnimationFrame(() => {
-          ringFill.style.strokeDasharray = `${filled} ${circ}`;
-        });
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.3 });
- 
-  observer.observe(document.querySelector('.milestone-section'));
- 
-  /* Bank items staggered reveal */
-  const bankItems = [...document.querySelectorAll('.bank-item')];
-  const bObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      bankItems.forEach((item, i) => {
-        item.style.opacity  = '0';
-        item.style.transform = 'translateY(14px)';
-        item.style.transition = `opacity .5s ease ${i * 60}ms, transform .5s ease ${i * 60}ms`;
-        setTimeout(() => {
-          item.style.opacity   = '1';
-          item.style.transform = 'translateY(0)';
-        }, 80 + i * 60);
-      });
-      bObs.disconnect();
-    });
-  }, { threshold: 0.2 });
- 
-  bObs.observe(document.querySelector('.trust-panel'));
-})();
+  const section = document.querySelector(".milestone-section");
+  const ring = document.querySelector(".ring-fill");
 
+  if (!section || !ring) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        section.classList.remove("is-visible");
+        ring.style.animation = "none";
+        void ring.offsetWidth;
+
+        if (entry.isIntersecting) {
+          ring.style.animation = "";
+          section.classList.add("is-visible");
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+
+  observer.observe(section);
+})();
 
 /* ============================================================
    Subtle parallax on background image on mouse move
