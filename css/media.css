@@ -1519,3 +1519,605 @@ MEDIA CSS
 
 }
 
+
+
+/* ============================================================
+   SECTION 15 — BREATHING CTA RESPONSIVE CSS
+   ============================================================ */
+
+@media (max-width: 760px) {
+  .cta-section {
+    align-items: start;
+    min-height: 100svh;
+    padding: 8px 14px 70px;
+  }
+
+  .cta-bg {
+    inset: -10px;
+  }
+
+  .cta-bg-img {
+    object-position: center top;
+  }
+
+  .cta-overlay {
+    background:
+      linear-gradient(180deg, rgba(4, 12, 7, .50) 0%, rgba(5, 17, 10, .76) 100%),
+      radial-gradient(circle at 50% 30%, rgba(247, 241, 210, .10), transparent 42%);
+  }
+
+  .cta-card {
+    width: 100%;
+    margin-top: 64px;
+    padding: 24px 16px 18px;
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(247, 241, 210, .08), transparent 54%),
+      rgba(8, 37, 28, .20);
+  }
+
+  .cta-label {
+    min-height: 30px;
+    margin-bottom: 22px;
+    padding: 0 14px;
+    font-size: 10px;
+    letter-spacing: .15em;
+  }
+
+  .cta-heading {
+    font-size: 31px;
+    line-height: 1.15;
+  }
+
+  .cta-divider {
+    margin: 18px auto;
+  }
+
+  .cta-subtext {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .btn-primary,
+  .btn-whatsapp {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+/* =========================================================
+   SECTION 16 — TESTIMONIALS RESPONSIVE CSS
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .nw-testimonials-section {
+    padding: 72px 0 82px;
+  }
+
+  .nw-testimonials-wrap {
+    width: calc(100% - 24px);
+  }
+
+  .nw-testimonials-head {
+    margin-bottom: 28px;
+  }
+
+  .nw-testimonials-label {
+    min-height: 30px;
+    margin-bottom: 20px;
+    padding: 0 16px;
+    font-size: 10px;
+    letter-spacing: .15em;
+  }
+
+  .nw-testimonials-heading {
+    max-width: 330px;
+    margin-inline: auto;
+    font-size: 32px;
+    line-height: 1.16;
+  }
+
+  .nw-testimonials-subtext {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .nw-testimonials-slider {
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+
+  .nw-testimonial-card {
+    flex-basis: 100%;
+    min-height: 216px;
+    padding: 20px 18px 18px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .nw-testimonial-copy {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .nw-testimonial-divider {
+    margin: 18px 0 12px;
+  }
+
+  .nw-progress-track {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 16px;
+  }
+}
+
+
+/* faq */
+@media (max-width: 760px) {
+  .nw-faq-section {
+    padding: 72px 0 76px;
+  }
+
+  .nw-faq-wrap {
+    width: calc(100% - 10px);
+  }
+
+  .nw-faq-head {
+    margin-bottom: 22px;
+  }
+
+  .nw-faq-label {
+    min-height: 30px;
+    padding: 0 14px;
+    margin-bottom: 14px;
+    font-size: 10px;
+    letter-spacing: .15em;
+  }
+
+  .nw-faq-heading {
+    max-width: 330px;
+    margin-inline: auto;
+    font-size: 25px;
+    line-height: 1.16;
+  }
+
+  .nw-faq-subtext {
+    max-width: 310px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .nw-faq-shell {
+    margin-top: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nw-faq-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nw-faq-side {
+    display: contents;
+  }
+
+  .nw-faq-tabs-row {
+    order: 1;
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) 10px;
+    align-items: center;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  .nw-faq-tab-arrow {
+    display: grid;
+    width: 10px;
+    height: 42px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--sunlight);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    z-index: 2;
+  }
+
+  .nw-faq-topics {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  .nw-faq-topics::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nw-faq-main {
+    order: 2;
+    min-width: 0;
+  }
+
+  .nw-faq-quick {
+    order: 3;
+    padding: 24px 14px 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .nw-faq-topic {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 155px;
+    max-width: 205px;
+    min-height: 42px;
+    grid-template-columns: 24px minmax(0, 1fr) 19px;
+    gap: 6px;
+    padding: 0 8px;
+    border-color: rgba(247, 241, 210, .22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .035);
+    scroll-snap-align: start;
+  }
+
+  .nw-faq-topic + .nw-faq-topic {
+    margin-top: 0;
+  }
+
+  .nw-faq-topic-icon {
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+
+  .nw-faq-topic-title {
+    overflow: hidden;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .nw-faq-topic-count {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .nw-faq-list {
+    gap: 8px;
+  }
+
+  .nw-faq-item {
+    border-radius: 12px;
+  }
+
+  .nw-faq-question {
+    min-height: 52px;
+    grid-template-columns: minmax(0, 1fr) 26px;
+    gap: 8px;
+    padding: 0 10px 0 14px;
+  }
+
+  .nw-faq-question span {
+    font-size: 14px;
+    line-height: 1.32;
+  }
+
+  .nw-faq-question i {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nw-faq-question i::before {
+    font-size: 18px;
+  }
+
+  .nw-faq-answer-inner {
+    padding: 0 14px 15px;
+    font-size: 12.5px;
+    line-height: 1.58;
+  }
+
+  .nw-faq-quick small {
+    font-size: 10px;
+    margin-bottom: 12px;
+  }
+
+  .nw-faq-quick h3 {
+    font-size: 18px;
+  }
+
+  .nw-faq-quick-btn {
+    min-height: 42px;
+    margin-top: 14px;
+    padding: 0 28px;
+  }
+
+    .nw-faq-question i {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nw-faq-question i::before,
+  .nw-faq-question i::after {
+    width: 10px;
+    height: 2px;
+  }
+
+  .nw-faq-topic {
+    border-color: transparent;
+  }
+
+  .nw-faq-topic.active {
+    border-color: rgba(247, 241, 210, .36);
+  }
+
+}
+
+
+/* =========================
+SECTION 18 : RESPONSIVE
+========================= */
+
+@media (max-width: 980px) {
+  .essentials-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .essentials-visual {
+    border-right: 0;
+    border-bottom: 1px solid rgba(247, 241, 210, .10);
+  }
+}
+
+@media (max-width: 760px) {
+  .essentials-section {
+    padding: 72px 0 76px;
+  }
+
+  .essentials-wrap {
+    width: calc(100% - 12px);
+  }
+
+  .essentials-head {
+    margin-bottom: 26px;
+  }
+
+  .essentials-label {
+    min-height: 30px;
+    padding: 0 14px;
+    font-size: 10px;
+    letter-spacing: .15em;
+  }
+
+  .essentials-title {
+    max-width: 330px;
+    margin: 0 auto;
+    font-size: 30px;
+    line-height: 1.14;
+  }
+
+  .essentials-subtext {
+    max-width: 310px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .essentials-shell {
+    border-radius: 18px;
+  }
+
+  .essentials-visual {
+    min-height: auto;
+    padding: 18px 14px;
+  }
+
+  .essentials-preview {
+    width: 100%;
+    aspect-ratio: 1.45 / 1;
+    border-radius: 14px;
+  }
+
+  .essentials-panel {
+    padding: 22px 16px 24px;
+  }
+
+  .essentials-panel-title {
+    font-size: 27px;
+  }
+
+  .essentials-panel-copy {
+    margin: 8px 0 18px;
+    font-size: 13px;
+  }
+
+  .essentials-list {
+    gap: 10px;
+  }
+
+  .essentials-item {
+    min-height: 74px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .essentials-item-left {
+    min-width: 0;
+    gap: 11px;
+  }
+
+  .essentials-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .essentials-content h4 {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+
+  .essentials-content p {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .essentials-get-btn {
+    min-width: auto;
+    width: auto;
+    height: 34px;
+    padding: 0 17px;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .essentials-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .essentials-tags span {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 0 14px;
+  }
+
+  .essentials-tags span:nth-child(1),
+  .essentials-tags span:nth-child(2) {
+    margin: 0;
+  }
+
+  .essentials-tags span:last-child {
+    margin-inline: auto;
+  }
+
+  .essentials-note {
+    display: none;
+  }
+}
+
+/* =========================================================
+   SECTION-20 : RESPONSIVE CSS
+========================================================= */
+
+@media (max-width: 980px) {
+  .visit-wrapper {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .visit-left {
+    min-height: 430px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .visit-right {
+    max-width: 430px;
+    width: 100%;
+    margin: -10px auto 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-20 {
+    padding: 0 0 34px;
+  }
+
+  .visit-wrapper {
+    width: 100%;
+  }
+
+  .visit-left {
+    min-height: 350px;
+    border-radius: 0;
+  }
+
+  .visit-map-img {
+    opacity: .62;
+    object-position: center;
+  }
+
+  .visit-pulse-dot {
+    left: 53%;
+    top: 40%;
+    width: 17px;
+    height: 17px;
+  }
+
+  .estate-badge {
+    top: 54%;
+    min-height: 40px;
+    padding: 0 20px;
+    font-size: 11px;
+    letter-spacing: .16em;
+  }
+
+  .visit-right {
+    max-width: calc(100% - 12px);
+    margin-top: -2px;
+    padding: 16px 14px 18px;
+    border-radius: 16px;
+  }
+
+  .contact-badge {
+    min-height: 30px;
+    margin: 0 auto 16px;
+    font-size: 10px;
+  }
+
+  .visit-right h2 {
+    font-size: 31px;
+    line-height: 1.14;
+  }
+
+  .visit-right p {
+    margin: 7px 0 14px;
+    font-size: 12px;
+  }
+
+  .visit-form {
+    gap: 8px;
+  }
+
+  .visit-form input {
+    height: 34px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  .schedule-btn,
+  .whatsapp-btn {
+    min-height: 39px;
+    font-size: 14px;
+  }
+
+  .call-number {
+    margin-top: 5px;
+    font-size: 18px;
+  }
+}

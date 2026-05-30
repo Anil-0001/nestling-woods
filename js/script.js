@@ -1255,141 +1255,146 @@ renderShowcase("sample");
 
   observer.observe(section);
 })();
-
 /* ============================================================
-   Subtle parallax on background image on mouse move
-   (desktop only, respects reduced-motion)
+   SECTION 15 — BREATHING CTA JS
    ============================================================ */
+
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (window.innerWidth < 768) return;
- 
-  const section = document.querySelector('.cta-section');
-  const bg      = document.querySelector('.cta-bg');
+
+  const section = document.querySelector(".cta-section");
+  const bg = document.querySelector(".cta-bg");
   if (!section || !bg) return;
- 
+
   let raf = null;
- 
-  section.addEventListener('mousemove', (e) => {
+
+  section.addEventListener("mousemove", (e) => {
     if (raf) return;
+
     raf = requestAnimationFrame(() => {
       const rect = section.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width  - 0.5;  // -0.5 → 0.5
-      const y = (e.clientY - rect.top)  / rect.height - 0.5;
-      const moveX = x * 14;
-      const moveY = y * 10;
-      bg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.04)`;
-      bg.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+      bg.style.transform = `translate(${x * 12}px, ${y * 8}px) scale(1.035)`;
+      bg.style.transition = "transform .6s cubic-bezier(.2,.8,.2,1)";
       raf = null;
     });
   });
- 
-  section.addEventListener('mouseleave', () => {
-    bg.style.transform = 'translate(0,0) scale(1)';
-    bg.style.transition = 'transform 1s cubic-bezier(.2,.8,.2,1)';
+
+  section.addEventListener("mouseleave", () => {
+    bg.style.transform = "translate(0,0) scale(1)";
+    bg.style.transition = "transform 1s cubic-bezier(.2,.8,.2,1)";
   });
 })();
- 
-/* ============================================================
-   Card entrance animation on load
-   ============================================================ */
+
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- 
-  const card = document.querySelector('.cta-card');
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const card = document.querySelector(".cta-card");
   if (!card) return;
- 
-  card.style.opacity   = '0';
-  card.style.transform = 'translateY(28px)';
-  card.style.transition = 'opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)';
- 
+
+  card.style.opacity = "0";
+  card.style.transform = "translateY(24px)";
+  card.style.transition = "opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)";
+
   const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      card.style.opacity   = '1';
-      card.style.transform = 'translateY(0)';
+      card.style.opacity = "1";
+      card.style.transform = "translateY(0)";
       obs.disconnect();
     });
-  }, { threshold: 0.2 });
- 
+  }, { threshold: 0.22 });
+
   obs.observe(card);
 })();
 
+/* =========================================================
+   SECTION 16 — TESTIMONIALS JS
+   ========================================================= */
 
-const nwTestimonialsSlider = document.getElementById('nwTestimonialsSlider');
-const nwTestimonialsProgress = document.getElementById('nwTestimonialsProgress');
-const nwTestimonialsPrev = document.getElementById('nwTestimonialsPrev');
-const nwTestimonialsNext = document.getElementById('nwTestimonialsNext');
-const TOTAL_CARDS = 4;
+(function () {
+  const slider = document.getElementById("nwTestimonialsSlider");
+  const progress = document.getElementById("nwTestimonialsProgress");
+  const prev = document.getElementById("nwTestimonialsPrev");
+  const next = document.getElementById("nwTestimonialsNext");
 
-function getCardStep() {
-  const card = nwTestimonialsSlider.querySelector('.nw-testimonial-card');
-  if (!card) return 492;
-  const gap = parseFloat(window.getComputedStyle(nwTestimonialsSlider).columnGap || '22');
-  return card.getBoundingClientRect().width + gap;
-}
+  if (!slider || !progress) return;
 
-function updateTestimonialsProgress() {
-  const max = nwTestimonialsSlider.scrollWidth - nwTestimonialsSlider.clientWidth;
-  if (max <= 0) {
-    nwTestimonialsProgress.style.transform = 'none';
-    return;
+  const totalCards = slider.querySelectorAll(".nw-testimonial-card").length || 1;
+
+  function getCardStep() {
+    const card = slider.querySelector(".nw-testimonial-card");
+    if (!card) return 330;
+
+    const styles = window.getComputedStyle(slider);
+    const gap = parseFloat(styles.columnGap || styles.gap || "18") || 18;
+
+    return card.getBoundingClientRect().width + gap;
   }
-  const ratio = nwTestimonialsSlider.scrollLeft / max;
-  const thumbPct = 100 / TOTAL_CARDS;
-  nwTestimonialsProgress.style.width = thumbPct + '%';
-  nwTestimonialsProgress.style.transform = 'translateX(' + (ratio * (TOTAL_CARDS - 1) * 100) + '%)';
-}
 
-nwTestimonialsPrev.addEventListener('click', () => {
-  nwTestimonialsSlider.scrollBy({ left: -getCardStep(), behavior: 'smooth' });
-});
+  function updateProgress() {
+    const max = slider.scrollWidth - slider.clientWidth;
 
-nwTestimonialsNext.addEventListener('click', () => {
-  nwTestimonialsSlider.scrollBy({ left: getCardStep(), behavior: 'smooth' });
-});
+    progress.style.width = `${100 / totalCards}%`;
 
-nwTestimonialsSlider.addEventListener('scroll', updateTestimonialsProgress);
-window.addEventListener('resize', updateTestimonialsProgress);
-updateTestimonialsProgress();
+    if (max <= 0) {
+      progress.style.transform = "translateX(0)";
+      return;
+    }
 
-let isDown = false;
-let startX = 0;
-let scrollStart = 0;
+    const ratio = slider.scrollLeft / max;
+    progress.style.transform = `translateX(${ratio * (totalCards - 1) * 100}%)`;
+  }
 
-nwTestimonialsSlider.addEventListener('mousedown', (e) => {
-  isDown = true;
-  nwTestimonialsSlider.classList.add('is-dragging');
-  startX = e.pageX;
-  scrollStart = nwTestimonialsSlider.scrollLeft;
-});
+  prev?.addEventListener("click", () => {
+    slider.scrollBy({ left: -getCardStep(), behavior: "smooth" });
+  });
 
-window.addEventListener('mouseup', () => {
-  isDown = false;
-  nwTestimonialsSlider.classList.remove('is-dragging');
-});
+  next?.addEventListener("click", () => {
+    slider.scrollBy({ left: getCardStep(), behavior: "smooth" });
+  });
 
-nwTestimonialsSlider.addEventListener('mouseleave', () => {
-  isDown = false;
-  nwTestimonialsSlider.classList.remove('is-dragging');
-});
+  slider.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
 
-nwTestimonialsSlider.addEventListener('mousemove', (e) => {
-  if (!isDown) return;
-  const delta = e.pageX - startX;
-  nwTestimonialsSlider.scrollLeft = scrollStart - delta;
-});
-const TOTAL = 4;
+  let isDown = false;
+  let startX = 0;
+  let scrollStart = 0;
 
-function updateProgress() {
-  const max = slider.scrollWidth - slider.clientWidth;
-  if (max <= 0) { fill.style.transform = 'none'; return; }
-  const ratio = slider.scrollLeft / max;
-  const thumbPct = 100 / TOTAL;
-  fill.style.width = thumbPct + '%';
-  fill.style.transform = 'translateX(' + (ratio * (TOTAL - 1) * 100) + '%)';
-}
+  slider.addEventListener("mousedown", (event) => {
+    isDown = true;
+    slider.classList.add("is-dragging");
+    startX = event.pageX;
+    scrollStart = slider.scrollLeft;
+  });
 
+  window.addEventListener("mouseup", () => {
+    isDown = false;
+    slider.classList.remove("is-dragging");
+  });
+
+  slider.addEventListener("mouseleave", () => {
+    isDown = false;
+    slider.classList.remove("is-dragging");
+  });
+
+  slider.addEventListener("mousemove", (event) => {
+    if (!isDown) return;
+    event.preventDefault();
+
+    const delta = event.pageX - startX;
+    slider.scrollLeft = scrollStart - delta;
+  });
+
+  updateProgress();
+})();
+
+/* ============================================================
+   SECTION 17 — FAQ JS (UPDATED)
+   ============================================================ */
 
 const nwFaqData = [
   {
@@ -1403,18 +1408,19 @@ const nwFaqData = [
       },
       {
         q: "Is this suitable only for investors, or also for personal use?",
-        a: "Nestling Woods is positioned as a fully furnished holiday-home product, so it can appeal to <strong>both</strong> end users looking for a hill retreat and buyers exploring a managed second-home asset."
+        a: "Nestling Woods is positioned as a fully furnished holiday-home product, and buyers exploring a managed second-home asset."
       },
       {
         q: "Can I receive a written payment plan and complete cost sheet?",
-        a: "Yes — the commercial sheet, payment plan and other cost details should be shared as part of the sales follow-up or owner-kit response."
+        a: "Yes. The commercial sheet, payment plan and other cost details can be shared by the sales team."
       },
       {
         q: "Are there different options for Studio and 1 BHK units?",
-        a: "Yes, the project mix section should guide buyers into the available product configurations. The exact inventory, facing and unit-specific details should come from the latest verified availability sheet."
+        a: "Yes. The exact inventory, facing and unit-specific details should come from the latest verified availability sheet."
       }
     ]
   },
+
   {
     key: "legal",
     icon: "✓",
@@ -1422,18 +1428,19 @@ const nwFaqData = [
     faqs: [
       {
         q: "Is the project documentation and RERA information available?",
-        a: "Yes, this FAQ section should reassure buyers that official project documentation, approvals and RERA-related details can be shared by the team. Only verified project data should be published on the live page."
+        a: "Yes. Official project documentation and approvals can be shared by the sales team."
       },
       {
         q: "Can I review documents before planning a site visit?",
-        a: "Absolutely. Buyers who are evaluating from Chandigarh, NCR or outside the region may first request the Owner Kit, brochure, approvals and relevant project documents before visiting in person."
+        a: "Absolutely. Buyers may first request the Owner Kit and relevant project documents."
       },
       {
         q: "Will the team help explain ownership structure and paperwork?",
-        a: "Yes. The page should communicate advisory support clearly — especially for outstation and second-home buyers who may need help understanding paperwork, booking flow and documentation requirements."
+        a: "Yes. Advisory support is available for buyers who need clarity on documentation."
       }
     ]
   },
+
   {
     key: "furnishing",
     icon: "⌂",
@@ -1441,18 +1448,19 @@ const nwFaqData = [
     faqs: [
       {
         q: "Are the units fully furnished?",
-        a: "Nestling Woods is positioned around fully furnished holiday homes. The exact furnishing inclusions should be shown in the furnishing/specification sections and backed by the official furnishing list."
+        a: "Nestling Woods is positioned around fully furnished holiday homes."
       },
       {
         q: "Will the product feel ready-to-use for family stays?",
-        a: "That is the intent. The website should communicate that the project is designed to feel practical for short stays, weekend use and relaxed hill-home living rather than an unfinished shell product."
+        a: "Yes. It is designed to be practical for weekend and holiday living."
       },
       {
-        q: "Can I get furnishing details on WhatsApp or in the Owner Kit?",
-        a: "Yes. A strong conversion flow is to send furnishing highlights, sample interior visuals and the broader owner kit through WhatsApp or gated lead capture."
+        q: "Can I get furnishing details in the Owner Kit?",
+        a: "Yes. Furnishing highlights and specifications can be shared."
       }
     ]
   },
+
   {
     key: "location",
     icon: "⌖",
@@ -1460,103 +1468,248 @@ const nwFaqData = [
     faqs: [
       {
         q: "Can I book a guided site visit for Nestling Woods?",
-        a: "Yes. A site-visit CTA should remain visible throughout the landing page. The FAQ can reinforce that interested buyers may request guided site visits, travel guidance and appointment support."
+        a: "Yes. Guided site visits can be scheduled with the sales team."
       },
       {
         q: "Is this meant for local buyers only?",
-        a: "No. The product positioning should support local, outstation, NRI and second-home buyers who want a clearer understanding of the project before travelling."
+        a: "No. It is suitable for local, outstation and second-home buyers."
       },
       {
         q: "Can the team help with route guidance and location clarity?",
-        a: "Yes. The location section plus advisor support should help buyers understand the approach, surroundings, convenience and site-visit planning."
+        a: "Yes. The team can assist with route guidance and location information."
       },
       {
         q: "Can I first explore the project remotely and then decide on a visit?",
-        a: "Yes. The ideal flow is: explore the page, request the owner kit, review essentials like plans, visuals and documentation, then decide whether to schedule a private site visit."
+        a: "Yes. Buyers can review project information and then plan a site visit."
       }
     ]
   }
 ];
 
-let activeFaqCategory = "pricing";
+/* ============================================================
+   ELEMENTS
+   ============================================================ */
 
 const nwFaqTopicsEl = document.getElementById("nwFaqTopics");
 const nwFaqListEl = document.getElementById("nwFaqList");
 
+const nwFaqPrev = document.getElementById("nwFaqPrev");
+const nwFaqNext = document.getElementById("nwFaqNext");
+
+let activeFaqCategory = "pricing";
+
+/* ============================================================
+   RENDER TABS
+   ============================================================ */
+
 function renderFaqTopics() {
+
   nwFaqTopicsEl.innerHTML = nwFaqData.map(group => `
     <button
-      class="nw-faq-topic ${group.key === activeFaqCategory ? 'active' : ''}"
+      class="nw-faq-topic ${group.key === activeFaqCategory ? "active" : ""}"
       type="button"
       data-faq-topic="${group.key}"
     >
       <div class="nw-faq-topic-icon">${group.icon}</div>
-      <div class="nw-faq-topic-title">${group.title}</div>
-      <div class="nw-faq-topic-count">${group.faqs.length}</div>
+
+      <div class="nw-faq-topic-title">
+        ${group.title}
+      </div>
+
+      <div class="nw-faq-topic-count">
+        ${group.faqs.length}
+      </div>
     </button>
   `).join("");
 
-  document.querySelectorAll("[data-faq-topic]").forEach(btn => {
+  const topicButtons =
+    nwFaqTopicsEl.querySelectorAll("[data-faq-topic]");
+
+  topicButtons.forEach(btn => {
+
     btn.addEventListener("click", () => {
-      activeFaqCategory = btn.dataset.faqTopic;
+
+      activeFaqCategory =
+        btn.dataset.faqTopic;
+
       renderFaqTopics();
       renderFaqList();
-    });
-  });
-}
 
-function renderFaqList() {
-  const group = nwFaqData.find(item => item.key === activeFaqCategory);
-  if (!group) return;
+      const activeBtn =
+        nwFaqTopicsEl.querySelector(".active");
 
-  nwFaqListEl.innerHTML = group.faqs.map((item, index) => `
-    <article class="nw-faq-item ${index === 0 ? 'open' : ''}">
-      <button
-        class="nw-faq-question"
-        type="button"
-        aria-expanded="${index === 0 ? 'true' : 'false'}"
-      >
-        <span>${item.q}</span>
-        <i>+</i>
-      </button>
-      <div class="nw-faq-answer" style="${index === 0 ? 'max-height: 280px;' : ''}">
-        <div class="nw-faq-answer-inner">${item.a}</div>
-      </div>
-    </article>
-  `).join("");
+      if (activeBtn && window.innerWidth <= 760) {
 
-  attachFaqEvents();
-}
-
-function attachFaqEvents() {
-  document.querySelectorAll(".nw-faq-item").forEach(item => {
-    const trigger = item.querySelector(".nw-faq-question");
-    const answer = item.querySelector(".nw-faq-answer");
-
-    trigger.addEventListener("click", () => {
-      const isOpen = item.classList.contains("open");
-
-      // Close all
-      document.querySelectorAll(".nw-faq-item").forEach(other => {
-        other.classList.remove("open");
-        other.querySelector(".nw-faq-question").setAttribute("aria-expanded", "false");
-        other.querySelector(".nw-faq-answer").style.maxHeight = null;
-      });
-
-      // Open clicked if it was closed
-      if (!isOpen) {
-        item.classList.add("open");
-        trigger.setAttribute("aria-expanded", "true");
-        answer.style.maxHeight = answer.scrollHeight + "px";
+        activeBtn.scrollIntoView({
+          behavior: "smooth",
+          inline: "center",
+          block: "nearest"
+        });
       }
     });
   });
 }
 
-// Init
+/* ============================================================
+   RENDER FAQS
+   ============================================================ */
+
+function renderFaqList() {
+
+  const group =
+    nwFaqData.find(
+      item => item.key === activeFaqCategory
+    );
+
+  if (!group) return;
+
+  nwFaqListEl.innerHTML =
+    group.faqs.map((item, index) => `
+
+      <article class="nw-faq-item ${index === 0 ? "open" : ""}">
+
+        <button
+          class="nw-faq-question"
+          type="button"
+          aria-expanded="${index === 0}"
+        >
+
+          <span>${item.q}</span>
+
+          <i aria-hidden="true"></i>
+
+        </button>
+
+        <div class="nw-faq-answer">
+
+          <div class="nw-faq-answer-inner">
+            ${item.a}
+          </div>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+  document
+    .querySelectorAll(".nw-faq-item")
+    .forEach(item => {
+
+      const answer =
+        item.querySelector(".nw-faq-answer");
+
+      if (
+        item.classList.contains("open")
+        && answer
+      ) {
+        answer.style.maxHeight =
+          answer.scrollHeight + "px";
+      }
+    });
+
+  attachFaqEvents();
+}
+
+/* ============================================================
+   ACCORDION
+   ============================================================ */
+
+function attachFaqEvents() {
+
+  document
+    .querySelectorAll(".nw-faq-item")
+    .forEach(item => {
+
+      const trigger =
+        item.querySelector(".nw-faq-question");
+
+      const answer =
+        item.querySelector(".nw-faq-answer");
+
+      if (!trigger || !answer) return;
+
+      trigger.addEventListener("click", () => {
+
+        const isOpen =
+          item.classList.contains("open");
+
+        document
+          .querySelectorAll(".nw-faq-item")
+          .forEach(other => {
+
+            other.classList.remove("open");
+
+            const otherAnswer =
+              other.querySelector(".nw-faq-answer");
+
+            const otherTrigger =
+              other.querySelector(".nw-faq-question");
+
+            if (otherAnswer) {
+              otherAnswer.style.maxHeight = null;
+            }
+
+            if (otherTrigger) {
+              otherTrigger.setAttribute(
+                "aria-expanded",
+                "false"
+              );
+            }
+          });
+
+        if (!isOpen) {
+
+          item.classList.add("open");
+
+          trigger.setAttribute(
+            "aria-expanded",
+            "true"
+          );
+
+          answer.style.maxHeight =
+            answer.scrollHeight + "px";
+        }
+      });
+    });
+}
+
+/* ============================================================
+   MOBILE TAB ARROWS
+   ============================================================ */
+
+if (nwFaqPrev) {
+
+  nwFaqPrev.addEventListener("click", () => {
+
+    nwFaqTopicsEl.scrollBy({
+      left: -180,
+      behavior: "smooth"
+    });
+
+  });
+
+}
+
+if (nwFaqNext) {
+
+  nwFaqNext.addEventListener("click", () => {
+
+    nwFaqTopicsEl.scrollBy({
+      left: 180,
+      behavior: "smooth"
+    });
+
+  });
+
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+
 renderFaqTopics();
 renderFaqList();
-
 
 /* =========================
 SECTION 18 JS
@@ -1591,23 +1744,30 @@ essentialsItems.forEach(item => {
 
 });
 
-
 /* =========================
    SECTION 20 JS
 ========================= */
 
-const glow = document.querySelector(".glow");
+(function () {
+  const dot = document.querySelector(".visit-pulse-dot");
+  const map = document.querySelector(".visit-left");
 
-document.addEventListener("mousemove", (e) => {
+  if (!dot || !map) return;
 
-  const x = e.clientX / window.innerWidth;
-  const y = e.clientY / window.innerHeight;
+  map.addEventListener("mousemove", (e) => {
+    if (window.innerWidth < 768) return;
 
-  glow.style.transform =
-  `translate(-50%,-50%)
-   translate(${x * 40}px, ${y * 40}px)`;
+    const rect = map.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-});
+    dot.style.transform = `translate(calc(-50% + ${x * 18}px), calc(-50% + ${y * 14}px))`;
+  });
+
+  map.addEventListener("mouseleave", () => {
+    dot.style.transform = "translate(-50%, -50%)";
+  });
+})();
 
 
 /* =========================
@@ -1667,3 +1827,33 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+
+/* =========================
+SECTION 18 : PROJECT ESSENTIALS JS
+========================= */
+
+(function () {
+  const items = document.querySelectorAll(".essentials-item");
+  const images = document.querySelectorAll(".essentials-image");
+
+  if (!items.length || !images.length) return;
+
+  function setActive(target) {
+    items.forEach((item) => {
+      item.classList.toggle("active", item.dataset.target === target);
+    });
+
+    images.forEach((image) => {
+      image.classList.toggle("active", image.dataset.preview === target);
+    });
+  }
+
+  items.forEach((item) => {
+    const target = item.dataset.target;
+
+    item.addEventListener("mouseenter", () => setActive(target));
+    item.addEventListener("focus", () => setActive(target));
+    item.addEventListener("touchstart", () => setActive(target), { passive: true });
+  });
+})();
