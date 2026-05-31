@@ -868,6 +868,9 @@ const showcaseData = {
 
 let activeShowcaseType = "sample";
 let activeMobileSlide = 0;
+let showcaseTouchStartX = 0;
+let showcaseTouchStartY = 0;
+let showcaseSwipeMoved = false;
 
 function isShowcaseMobile() {
   return window.matchMedia("(max-width: 760px)").matches;
@@ -951,7 +954,10 @@ function closeShowcaseModal() {
 
 function bindShowcaseCards() {
   document.querySelectorAll(".showcase-card").forEach((card) => {
-    card.addEventListener("click", () => openShowcaseModal(card));
+    card.addEventListener("click", () => {
+      if (showcaseSwipeMoved) return;
+      openShowcaseModal(card);
+    });
 
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -960,6 +966,33 @@ function bindShowcaseCards() {
       }
     });
   });
+}
+
+function bindShowcaseSwipe() {
+  if (!showcaseGrid) return;
+
+  showcaseGrid.addEventListener("touchstart", (event) => {
+    if (!isShowcaseMobile() || showcaseModal?.classList.contains("is-open")) return;
+    const touch = event.touches[0];
+    showcaseTouchStartX = touch.clientX;
+    showcaseTouchStartY = touch.clientY;
+    showcaseSwipeMoved = false;
+  }, { passive: true });
+
+  showcaseGrid.addEventListener("touchend", (event) => {
+    if (!isShowcaseMobile() || showcaseModal?.classList.contains("is-open")) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - showcaseTouchStartX;
+    const deltaY = touch.clientY - showcaseTouchStartY;
+
+    if (Math.abs(deltaX) < 42 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+    showcaseSwipeMoved = true;
+    updateMobileSlide(activeMobileSlide + (deltaX < 0 ? 1 : -1));
+    window.setTimeout(() => {
+      showcaseSwipeMoved = false;
+    }, 180);
+  }, { passive: true });
 }
 
 function renderShowcase(type = "sample") {
@@ -1014,6 +1047,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderShowcase("sample");
+bindShowcaseSwipe();
 /* =========================================================
    LOCATION SECTION JS
    ========================================================= */
@@ -1125,6 +1159,9 @@ renderShowcase("sample");
   };
 
   let activeSlide = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let swipeMoved = false;
 
   function renderCards(type = "all") {
     const items = amenityData[type] || amenityData.all;
@@ -1178,6 +1215,7 @@ renderShowcase("sample");
   function bindCards() {
     document.querySelectorAll(".nw-amenity-card").forEach((card) => {
       card.addEventListener("click", () => {
+        if (swipeMoved) return;
         if (!modal || !modalImg || !modalLabel) return;
 
         modalImg.src = card.dataset.img;
@@ -1188,6 +1226,31 @@ renderShowcase("sample");
         document.body.classList.add("nw-amenity-modal-open");
       });
     });
+  }
+
+  function bindSwipe() {
+    grid.addEventListener("touchstart", (event) => {
+      if (window.innerWidth > 760 || modal?.classList.contains("is-open")) return;
+      const touch = event.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      swipeMoved = false;
+    }, { passive: true });
+
+    grid.addEventListener("touchend", (event) => {
+      if (window.innerWidth > 760 || modal?.classList.contains("is-open")) return;
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      if (Math.abs(deltaX) < 42 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+
+      swipeMoved = true;
+      updateSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+      window.setTimeout(() => {
+        swipeMoved = false;
+      }, 180);
+    }, { passive: true });
   }
 
   function closeModal() {
@@ -1226,6 +1289,7 @@ renderShowcase("sample");
   });
 
   renderCards("all");
+  bindSwipe();
 })();
 /* =========================================================
    SECTION 15 — CONSTRUCTION MILESTONES JS
@@ -1856,4 +1920,96 @@ SECTION 18 : PROJECT ESSENTIALS JS
     item.addEventListener("focus", () => setActive(target));
     item.addEventListener("touchstart", () => setActive(target), { passive: true });
   });
+})();
+
+/* =========================
+   FOOTER ACCORDION + LEGAL MODAL
+========================= */
+
+(function () {
+  const accordions = [...document.querySelectorAll(".nw-footer-accordion")];
+  const toggles = [...document.querySelectorAll(".nw-footer-accordion-toggle")];
+  const legalLinks = [...document.querySelectorAll("[data-footer-legal]")];
+  const modal = document.getElementById("nwFooterLegalModal");
+  const modalTitle = document.getElementById("nwFooterLegalTitle");
+  const modalText = document.getElementById("nwFooterLegalText");
+  const modalClose = document.getElementById("nwFooterLegalClose");
+
+  const legalContent = {
+    privacy: {
+      title: "Privacy Policy",
+      text: "Buyer enquiry details are used only for project follow-up, owner-kit sharing, site visit coordination and related advisory communication."
+    },
+    terms: {
+      title: "Terms & Conditions",
+      text: "All project information is shared for buyer assistance. Final purchase decisions should be based on verified documents, official communication and written commercial details."
+    },
+    disclaimer: {
+      title: "Project Disclaimer",
+      text: "Images, furniture, decor, pricing, offers, layouts, and timelines are representational or subject to change. Buyers should verify all details before booking."
+    },
+    rera: {
+      title: "RERA Verification",
+      text: "RERA details should be verified from official records before booking. Published information must remain aligned with verified project documentation."
+    },
+    booking: {
+      title: "Booking Policy",
+      text: "Booking flow, availability, payment plan and cancellation terms should be confirmed in writing with the project team before payment."
+    }
+  };
+
+  function setAccordion(accordion, open) {
+    const toggle = accordion.querySelector(".nw-footer-accordion-toggle");
+    accordion.classList.toggle("is-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+  }
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const accordion = toggle.closest(".nw-footer-accordion");
+      if (!accordion) return;
+      const shouldOpen = !accordion.classList.contains("is-open");
+      if (window.matchMedia("(max-width: 560px)").matches && shouldOpen) {
+        accordions.forEach((item) => setAccordion(item, item === accordion));
+        return;
+      }
+      setAccordion(accordion, shouldOpen);
+    });
+  });
+
+  function openLegalModal(type) {
+    const content = legalContent[type] || legalContent.disclaimer;
+    if (!modal || !modalTitle || !modalText) return;
+    modalTitle.textContent = content.title;
+    modalText.textContent = content.text;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLegalModal() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  legalLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      openLegalModal(link.dataset.footerLegal);
+    });
+  });
+
+  modalClose?.addEventListener("click", closeLegalModal);
+  modal?.querySelector("[data-footer-legal-close]")?.addEventListener("click", closeLegalModal);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeLegalModal();
+  });
+
+  if (accordions.length) {
+    accordions.forEach((accordion) => {
+      setAccordion(accordion, accordion.classList.contains("nw-footer-contact"));
+    });
+  }
 })();
