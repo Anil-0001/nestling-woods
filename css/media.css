@@ -851,10 +851,12 @@
   .showcase-card {
     display: none;
     min-height: 275px;
+    will-change: opacity, transform;
   }
 
   .showcase-card.is-mobile-active {
     display: block;
+    animation: mobileSwipeIn .34s var(--ease) both;
   }
 
   .showcase-grid.is-video-grid .showcase-card {
@@ -924,6 +926,18 @@
 
   .showcase-card:hover::after {
     animation: none;
+  }
+}
+
+@keyframes mobileSwipeIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
   }
 }
 
@@ -1322,10 +1336,12 @@ MEDIA CSS
     display: none;
     min-height: 258px;
     border-radius: 16px;
+    will-change: opacity, transform;
   }
 
   .nw-amenity-card.is-mobile-active {
     display: block;
+    animation: mobileSwipeIn .34s var(--ease) both;
   }
 
   .nw-amenities-dots {
