@@ -313,10 +313,8 @@ button {
 
 .snapshot-section {
   background:
-    radial-gradient(circle at 14% 6%, rgba(127, 166, 106, .18), transparent 28%),
-    radial-gradient(circle at 84% 8%, rgba(221, 236, 239, .78), transparent 32%),
-    radial-gradient(circle at 76% 82%, rgba(247, 241, 210, .42), transparent 30%),
-    linear-gradient(180deg, var(--cloud), var(--mist));
+    linear-gradient(180deg, var(--cloud) 0%, var(--mist) 56%, var(--cloud) 100%);
+  color: var(--canopy);
 }
 
 .snapshot-section::before {
@@ -324,15 +322,26 @@ button {
   inset: 0;
   content: "";
   background:
-    repeating-linear-gradient(90deg, rgba(8, 37, 28, .04) 0 1px, transparent 1px 42px),
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, .58), transparent);
+    linear-gradient(115deg, rgba(255, 255, 255, .56), rgba(221, 236, 239, .24) 44%, rgba(247, 241, 210, .22));
   mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 86%, transparent 100%);
-  opacity: .20;
+  opacity: .58;
   pointer-events: none;
+}
+
+.snapshot-section h2 {
+  color: var(--canopy);
+  letter-spacing: -.035em;
 }
 
 .snapshot-heading-accent {
   color: var(--pine-2);
+}
+
+.snapshot-section .grid {
+  grid-template-columns: repeat(auto-fit, minmax(clamp(128px, 15vw, 178px), 1fr));
+  gap: clamp(14px, 1.25vw, 18px);
+  max-width: 1160px;
+  margin-inline: auto;
 }
 
 .snapshot-card {
@@ -345,13 +354,15 @@ button {
   align-content: center;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(20, 84, 60, .13);
-  border-radius: 20px;
-  padding: 24px 16px 22px;
+  border: 1px solid rgba(8, 37, 28, .12);
+  border-radius: 18px;
+  padding: clamp(20px, 2vw, 28px) 16px clamp(18px, 1.8vw, 24px);
   background:
-    radial-gradient(circle at 76% 12%, rgba(247, 241, 210, .62), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .62));
-  box-shadow: 0 18px 55px rgba(8, 37, 28, .08);
+    linear-gradient(180deg, rgba(255, 255, 255, .88) 0%, rgba(250, 251, 245, .76) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .86),
+    0 18px 48px rgba(8, 37, 28, .10),
+    0 28px 68px -44px rgba(20, 84, 60, .62);
   text-align: center;
   transform: translateY(0);
   transition: transform .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease), background .28s var(--ease);
@@ -359,13 +370,12 @@ button {
 
 .snapshot-card::before {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 10px;
   z-index: -1;
-  height: 48px;
   content: "";
-  filter: blur(18px);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
   opacity: 0;
   transition: opacity .28s var(--ease);
 }
@@ -376,16 +386,18 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 4px;
+  height: 5px;
   background: linear-gradient(90deg, var(--fern), var(--moss), var(--sunlight));
+  box-shadow: 0 -10px 22px rgba(127, 166, 106, .18);
 }
 
 .snapshot-card:hover {
-  transform: translateY(-6px);
+  border-color: rgba(28, 107, 76, .28);
+  transform: translateY(-5px);
   box-shadow:
-    0 0 42px -16px rgba(8, 37, 28, .68),
-    0 34px 54px -30px rgba(20, 84, 60, .82),
-    0 34px 94px rgba(8, 37, 28, .16);
+    0 0 42px -16px rgba(8, 37, 28, .54),
+    0 34px 54px -30px rgba(20, 84, 60, .70),
+    0 34px 94px rgba(8, 37, 28, .14);
 }
 
 .snapshot-card:hover::before {
@@ -394,14 +406,14 @@ button {
 
 .snapshot-icon {
   display: grid;
-  width: 54px;
-  height: 54px;
+  width: 46px;
+  height: 46px;
   place-items: center;
-  margin-bottom: 20px;
-  border: 1px solid rgba(20, 84, 60, .12);
-  border-radius: 18px;
-  background: rgba(62, 140, 90, .10);
-  color: var(--pine);
+  margin-bottom: 16px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--pine-2);
   transition: transform .28s var(--ease), color .28s var(--ease);
 }
 
@@ -416,29 +428,29 @@ button {
 }
 
 .snapshot-icon i {
-  font-size: 24px;
+  font-size: 29px;
   line-height: 1;
 }
 
 .snapshot-card:hover .snapshot-icon {
-  color: var(--pine-2);
+  color: var(--fern);
   transform: translateY(-4px);
 }
 
 .snapshot-card span {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
   color: var(--pine-2);
-  font-size: 12.5px;
-  font-weight: 450;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .snapshot-card strong {
   display: block;
   color: var(--canopy);
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.36;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 750;
+  line-height: 1.38;
   letter-spacing: .01em;
   text-transform: uppercase;
 }
@@ -452,17 +464,16 @@ button {
 
 .about-section {
   background:
-    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--moss) 18%, transparent), transparent 30%),
-    radial-gradient(circle at 82% 10%, color-mix(in srgb, var(--sunlight) 42%, transparent), transparent 24%),
-    linear-gradient(180deg, var(--mist), var(--cloud) 50%, color-mix(in srgb, var(--leaf) 62%, var(--mist)) 100%);
+    linear-gradient(180deg, var(--cloud) 0%, var(--mist) 46%, var(--cloud) 100%);
 }
 
 .about-eyebrow {
-  border: 1px solid rgba(20, 84, 60, .13);
-  background: rgba(255, 255, 255, .68);
+  border: 1px solid rgba(28, 107, 76, .22);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(247, 241, 210, .42));
   color: var(--pine);
   backdrop-filter: blur(14px);
   font-weight: 700;
+  box-shadow: 0 14px 38px rgba(8, 37, 28, .08);
 }
 
 .about-image {
@@ -470,12 +481,12 @@ button {
   margin: 0;
   min-height: 0;
   overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid var(--sunlight);
+  border-radius: 22px;
+  border: 1px solid rgba(8, 37, 28, .12);
   background:
     linear-gradient(145deg, color-mix(in srgb, var(--canopy) 88%, transparent), color-mix(in srgb, var(--pine) 72%, transparent) 58%, color-mix(in srgb, var(--sunlight) 18%, var(--canopy))),
     var(--canopy);
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 24px 74px rgba(8, 37, 28, .13);
   transition: border-color .42s var(--ease), box-shadow .32s var(--ease);
 }
 
@@ -509,7 +520,7 @@ button {
 
 .about-image:hover {
   border: 1px solid transparent;
-  box-shadow: 0 30px 90px rgba(8, 37, 28, .18);
+  box-shadow: 0 34px 90px rgba(8, 37, 28, .18);
 }
 
 .about-image:hover::after {
@@ -563,15 +574,13 @@ button {
 }
 
 .about-copy {
-  max-height: 168px;
-  overflow: hidden;
-  padding-right: 10px;
+  max-height: none;
+  overflow: visible;
+  padding-right: 12px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 450;
   line-height: 1.35;
-  scrollbar-width: thin;
-  transition: box-shadow .25s ease;
 }
 
 .about-copy p {
@@ -582,30 +591,47 @@ button {
   margin-bottom: 0;
 }
 
-.about-content.is-expanded .about-copy {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  box-shadow: inset 0 -28px 34px rgba(8, 37, 28, .08);
-  scrollbar-color: var(--moss) var(--white);
+.about-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 14px;
+  padding: 0 20px;
+  border: 1px solid rgba(28, 107, 76, .18);
+  border-radius: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.42;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(250, 251, 245, .66));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .72),
+    0 18px 48px rgba(8, 37, 28, .09);
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition: grid-template-rows .38s var(--ease), padding .38s var(--ease), opacity .28s ease, transform .38s var(--ease), visibility .38s ease;
 }
 
-.about-copy::-webkit-scrollbar {
-  width: 4px;
+.about-content.is-expanded .about-more {
+  grid-template-rows: 1fr;
+  padding-block: 20px;
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
 }
 
-.about-copy::-webkit-scrollbar-track {
-  border-radius: 999px;
-  background: var(--white);
-  box-shadow: inset 0 0 0 1px rgba(8, 37, 28, .10);
+.about-more>div {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.about-copy::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: var(--moss);
+.about-more p {
+  margin: 0 0 10px;
 }
 
-.about-copy::-webkit-scrollbar-thumb:hover {
-  background: var(--fern);
+.about-more p:last-child {
+  margin-bottom: 0;
 }
 
 .about-toggle.is-hidden {
@@ -615,12 +641,16 @@ button {
 
 .about-toggle {
   align-self: flex-start;
-  min-height: 34px;
-  padding-inline: 15px;
+  min-height: 38px;
+  padding-inline: 18px;
+  border: 1px solid rgba(28, 107, 76, .18);
   color: var(--white);
   background: linear-gradient(135deg, var(--pine-2), var(--pine) 54%, var(--canopy));
-  font-size: 14px;
-  box-shadow: 0 18px 48px rgba(20, 84, 60, .26);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 18px 48px rgba(20, 84, 60, .24);
 }
 
 .about-toggle:hover {
@@ -655,10 +685,11 @@ button {
   min-height: 78px;
   min-width: 78px;
   padding: 10px;
-  border-radius: 20px;
+  border-radius: 18px;
   color: var(--canopy);
-  background: rgba(255, 255, 255, .62);
-  border: 2px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .70), rgba(250, 251, 245, .50));
+  border: 1px solid rgba(8, 37, 28, .10);
+  box-shadow: 0 16px 44px rgba(8, 37, 28, .06);
 }
 
 .about-highlight i {

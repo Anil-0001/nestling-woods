@@ -74,25 +74,7 @@ if (counters.length) {
 }
 
 const aboutToggle = document.querySelector("[data-about-toggle]");
-const aboutCopy = document.querySelector("[data-about-copy]");
 const aboutContent = aboutToggle?.closest(".about-content");
-
-function isAboutCopyAtBottom() {
-  if (!aboutCopy) return false;
-  return aboutCopy.scrollTop + aboutCopy.clientHeight >= aboutCopy.scrollHeight - 2;
-}
-
-function updateAboutToggleVisibility() {
-  if (!aboutToggle || !aboutCopy) return;
-  const isExpanded = aboutToggle.getAttribute("aria-expanded") === "true";
-
-  if (!isExpanded) {
-    aboutToggle.classList.remove("is-hidden");
-    return;
-  }
-
-  aboutToggle.classList.toggle("is-hidden", !isAboutCopyAtBottom());
-}
 
 aboutToggle?.addEventListener("click", () => {
   const isExpanded = aboutToggle.getAttribute("aria-expanded") === "true";
@@ -101,20 +83,7 @@ aboutToggle?.addEventListener("click", () => {
   aboutToggle.setAttribute("aria-expanded", String(nextState));
   aboutToggle.textContent = nextState ? "Read Less" : "Read More";
   aboutContent?.classList.toggle("is-expanded", nextState);
-
-  if (aboutCopy) {
-    aboutCopy.scrollTop = 0;
-  }
-
-  if (nextState && !isAboutCopyAtBottom()) {
-    aboutToggle.classList.add("is-hidden");
-  } else {
-    aboutToggle.classList.remove("is-hidden");
-  }
-});
-
-aboutCopy?.addEventListener("scroll", () => {
-  updateAboutToggleVisibility();
+  aboutToggle.classList.remove("is-hidden");
 });
 
 const productTabs = document.querySelectorAll("[data-product-tab]");
