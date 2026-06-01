@@ -475,8 +475,9 @@ button {
   padding: 7px clamp(16px, 3vw, 24px);
   border: 1px solid rgba(28, 107, 76, .28);
   border-radius: 999px;
-  background: rgba(8, 37, 28, .18);
-  color: var(--sunlight);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .86), rgba(247, 241, 210, .58));
+  color: var(--pine);
   backdrop-filter: blur(14px);
   font-size: clamp(10px, .82vw, 12px);
   font-weight: 650;
@@ -484,9 +485,9 @@ button {
   letter-spacing: clamp(.06em, .45vw, .12em);
   white-space: nowrap;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .18),
-    inset 0 -12px 24px rgba(8, 37, 28, .18),
-    inset 0 0 18px rgba(247, 241, 210, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 -12px 24px rgba(8, 37, 28, .045),
+    inset 0 0 18px rgba(247, 241, 210, .36),
     0 14px 38px rgba(8, 37, 28, .08);
 }
 
