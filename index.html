@@ -311,7 +311,7 @@
         <div class="max-w-[500px]">
 
           <h2 class="text-[clamp(52px,6vw,62px)] font-bold uppercase leading-[.9] tracking-[-.055em] text-cloud">Why
-            Nestling Woods?</h2>
+            <span>Nestling Woods?</span></h2>
           <p class="mt-5 max-w-[420px] text-[clamp(18px,1vw,16px)] leading-tight tracking-[-.045em] text-sunlight">
             A simple buyer story: calm surroundings, ready-to-use comfort, owner-kit clarity and a product mix built for
             hill-home living.</p>
@@ -510,17 +510,17 @@
             class="enquiry-panel flex flex-col justify-center rounded-[22px] p-[clamp(22px,2.5vw,30px)] backdrop-blur-md max-md:rounded-lg max-md:p-5">
             <h2
               class="enquiry-title m-0 max-w-[360px] text-[clamp(29px,3.4vw,38px)] font-semibold leading-[.98] tracking-normal text-canopy">
-              Get the<span class="block text-sunlight">Owner Kit</span></h2>
+              <span>Get the</span><span class="block text-sunlight">Owner Kit</span></h2>
             <p class="enquiry-copy mb-4 mt-3 max-w-[390px] text-sm font-semibold leading-[1.55]">
               Share your details to receive product options, floor plans, latest price access and private site-visit
               support.</p>
 
-            <form class="grid gap-3.5" action="#" method="post">
+            <form class="grid gap-3.5" action="#" method="post" data-enquiry-form>
               <label class="grid gap-2">
                 <span class="enquiry-label text-xs font-black uppercase tracking-[.1em]">Full Name</span>
                 <input
                   class="enquiry-input min-h-8 w-full border-0 border-b bg-transparent text-sm font-semibold outline-none"
-                  type="text" name="name" placeholder="Enter full name" autocomplete="name">
+                  type="text" name="name" placeholder="Enter full name" autocomplete="name" required>
               </label>
 
               <label class="grid gap-2">
@@ -529,7 +529,8 @@
                   <span class="enquiry-prefix inline-flex min-h-8 items-center pr-3 text-sm font-extrabold"
                     aria-hidden="true">IN +91</span>
                   <input class="enquiry-input min-h-8 w-full border-0 bg-transparent text-sm font-semibold outline-none"
-                    type="tel" name="mobile" placeholder="Xxxxxxxxxx" autocomplete="tel">
+                    type="tel" name="mobile" placeholder="Xxxxxxxxxx" autocomplete="tel" inputmode="numeric"
+                    pattern="[0-9]{10}" maxlength="10" required>
                 </div>
               </label>
 
@@ -537,12 +538,12 @@
                 <span class="enquiry-label text-xs font-black uppercase tracking-[.1em]">Email</span>
                 <input
                   class="enquiry-input min-h-8 w-full border-0 border-b bg-transparent text-sm font-semibold outline-none"
-                  type="email" name="email" placeholder="Enter email id" autocomplete="email">
+                  type="email" name="email" placeholder="Enter email id" autocomplete="email" required>
               </label>
 
               <button
                 class="enquiry-submit mx-auto mt-0 inline-flex min-h-[42px] w-[min(286px,100%)] items-center justify-center rounded-full px-5 text-center text-sm transition hover:-translate-y-0.5"
-                type="button" data-track="enquiry_form_submit" data-section="contact">Check Price & Book Site
+                type="submit" data-track="enquiry_form_submit" data-section="contact">Check Price & Book Site
                 Visit</button>
             </form>
           </div>
@@ -560,6 +561,20 @@
         </div>
       </div>
     </section>
+
+    <div class="enquiry-modal" id="enquiryModal" aria-hidden="true">
+      <div class="enquiry-modal-overlay" data-enquiry-modal-close></div>
+      <div class="enquiry-modal-box" role="dialog" aria-modal="true" aria-labelledby="enquiryModalTitle">
+        <button class="enquiry-modal-close" type="button" aria-label="Close message" data-enquiry-modal-close>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <span class="enquiry-modal-icon" aria-hidden="true">
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <h3 id="enquiryModalTitle">Thank You For Your Interest</h3>
+        <p>Your details have been received. Our Nestling Woods advisor will contact you shortly with the owner kit, price access and site-visit support.</p>
+      </div>
+    </div>
 
     <section class="product-section" id="product-mix" aria-label="Studio and 1 BHK homes">
       <div class="product-wrap">

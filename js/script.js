@@ -1,6 +1,49 @@
 const body = document.body;
 const menuToggle = document.querySelector(".menu-toggle");
 const mobilePanel = document.querySelector(".mobile-panel");
+const scrollSectionKey = "nestlingWoods:lastSection";
+
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function getCenteredSectionId() {
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const midpoint = window.innerHeight / 2;
+  const current = sections.find((section) => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= midpoint && rect.bottom >= midpoint;
+  });
+
+  return current?.id || "";
+}
+
+function restoreLandingScroll() {
+  const navEntry = performance.getEntriesByType("navigation")[0];
+  const isReload = navEntry?.type === "reload";
+  const savedSection = sessionStorage.getItem(scrollSectionKey);
+  const target = isReload && savedSection ? document.getElementById(savedSection) : null;
+
+  if (target) {
+    target.scrollIntoView({ block: "start" });
+    return;
+  }
+
+  if (!isReload && location.hash) {
+    history.replaceState(null, "", `${location.pathname}${location.search}`);
+  }
+
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("load", () => {
+  requestAnimationFrame(restoreLandingScroll);
+});
+
+window.addEventListener("beforeunload", () => {
+  const sectionId = getCenteredSectionId();
+  if (sectionId) sessionStorage.setItem(scrollSectionKey, sectionId);
+});
 
 function trackEvent(eventName, params = {}) {
   window.dataLayer = window.dataLayer || [];
@@ -84,6 +127,46 @@ aboutToggle?.addEventListener("click", () => {
   aboutToggle.textContent = nextState ? "Read Less" : "Read More";
   aboutContent?.classList.toggle("is-expanded", nextState);
   aboutToggle.classList.remove("is-hidden");
+});
+
+document.querySelectorAll("input[name='mobile']").forEach((input) => {
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, 10);
+  });
+});
+
+const enquiryForm = document.querySelector("[data-enquiry-form]");
+const enquiryModal = document.getElementById("enquiryModal");
+const enquiryModalClose = document.querySelectorAll("[data-enquiry-modal-close]");
+
+function closeEnquiryModal() {
+  enquiryModal?.classList.remove("is-open");
+  enquiryModal?.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+enquiryForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!enquiryForm.checkValidity()) {
+    enquiryForm.reportValidity();
+    return;
+  }
+
+  enquiryForm.reset();
+  enquiryModal?.classList.add("is-open");
+  enquiryModal?.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+});
+
+enquiryModalClose.forEach((item) => {
+  item.addEventListener("click", closeEnquiryModal);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && enquiryModal?.classList.contains("is-open")) {
+    closeEnquiryModal();
+  }
 });
 
 const productTabs = document.querySelectorAll("[data-product-tab]");
