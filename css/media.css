@@ -389,14 +389,6 @@
     min-height: 100svh;
   }
 
-  .struct-kicker {
-    max-width: calc(100vw - 36px);
-    min-height: 28px;
-    padding: 7px 15px;
-    font-size: clamp(9px, 2.7vw, 10.5px);
-    letter-spacing: clamp(.05em, 1vw, .09em);
-  }
-
   .struct-slider-rail {
     flex-basis: 82px;
     width: 82px;
